@@ -7,6 +7,10 @@ translationKey: "join"
 You do not need any prior knowledge about AI to get involved. Everyone who
 wants to work for a safe development of AI is welcome.
 
+{{< callout type="info" >}}
+**[Join our WhatsApp group](https://chat.whatsapp.com/GxmgVt6B35h1zEvRDpoUqr)** to stay up to date and meet us.
+{{< /callout >}}
+
 ## How you can help
 
 - **Come to a meetup.** You find our next [events](/en/events/) on this

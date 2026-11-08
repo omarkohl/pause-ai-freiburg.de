@@ -7,6 +7,10 @@ translationKey: "join"
 Du brauchst kein Vorwissen über KI, um mitzumachen. Bei uns sind alle
 willkommen, die sich für eine sichere Entwicklung von KI einsetzen wollen.
 
+{{< callout type="info" >}}
+**[Tritt unserer WhatsApp-Gruppe bei](https://chat.whatsapp.com/GxmgVt6B35h1zEvRDpoUqr)**, um auf dem Laufenden zu bleiben und uns kennenzulernen.
+{{< /callout >}}
+
 ## So kannst du mitmachen
 
 - **Komm zu einem Treffen.** Unsere nächsten [Termine](/termine/) findest du hier
