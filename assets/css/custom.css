@@ -1,0 +1,6 @@
+/* Hero call-to-action buttons: wrap with a gap on narrow screens */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
