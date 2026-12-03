@@ -1,6 +1,51 @@
+/* PauseAI brand orange as an accent; Hextra blue stays the primary color. */
+:root {
+  --pauseai-orange: #ff9416;
+  --pauseai-orange-hover: #e67e00;
+}
+
+/* Thin brand bar on top of the navbar */
+.hextra-nav-container::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--pauseai-orange);
+  z-index: 1;
+}
+
 /* Hero call-to-action buttons: wrap with a gap on narrow screens */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+/* First hero button in brand orange. White text on this orange has too little
+   contrast, so use dark text (as pauseai.info does). */
+.hero-actions > a:first-child {
+  background-color: var(--pauseai-orange);
+  color: #111;
+}
+.hero-actions > a:first-child:hover {
+  background-color: var(--pauseai-orange-hover);
+}
+
+/* "Local group of PauseAI" badge */
+.pauseai-badge {
+  background-color: #fff4e6 !important;
+  border-color: #ffd4a3 !important;
+  color: #9a4a00 !important;
+}
+.pauseai-badge:hover {
+  border-color: var(--pauseai-orange) !important;
+}
+.dark .pauseai-badge {
+  background-color: rgb(255 148 22 / 0.12) !important;
+  border-color: rgb(255 148 22 / 0.35) !important;
+  color: #ffb766 !important;
+}
+.dark .pauseai-badge:hover {
+  border-color: var(--pauseai-orange) !important;
+  color: #ffc98a !important;
 }
