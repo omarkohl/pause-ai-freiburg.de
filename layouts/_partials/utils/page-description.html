@@ -1,0 +1,16 @@
+{{- /* Event pages: see event_share.html. Other pages: copy of Hextra v0.13.0. */ -}}
+{{- with partialCached "event_share.html" . .RelPermalink -}}
+  {{ .description -}}
+{{ else -}}
+{{ with .Description | plainify | htmlUnescape -}}
+  {{ . -}}
+{{ else -}}
+  {{ if .IsHome -}}
+    {{ with .Site.Params.description | plainify | htmlUnescape -}}
+      {{ . -}}
+    {{ end -}}
+  {{ else -}}
+    {{ .Summary | plainify | htmlUnescape | chomp -}}
+  {{ end -}}
+{{ end -}}
+{{- end -}}

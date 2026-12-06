@@ -9,6 +9,14 @@ timeZone = "Europe/Berlin"
 [module]
   [[module.imports]]
     path = "github.com/imfing/hextra"
+  # Default assets mount, plus the share image so templates can build
+  # per-event previews from it (see layouts/_partials/event_share_image.html).
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images/og-image.png"
+    target = "assets/images/og-image.png"
 
 [caches]
   [caches.images]

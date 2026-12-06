@@ -1,0 +1,33 @@
+{{- /*
+Returns a 1200x675 PNG share preview for an event page: logo, date, time,
+title and location. Built at build time with Hugo image filters.
+*/ -}}
+{{- $orange := "#ff9416" -}}
+{{- $ink := "#111111" -}}
+{{- $bold := resources.Get "fonts/NotoSans-Bold.ttf" -}}
+{{- $regular := resources.Get "fonts/NotoSans-Regular.ttf" -}}
+
+{{- /* Shrink the logo of the default share image into the top left corner. */ -}}
+{{- $logo := (resources.Get "images/og-image.png").Process "crop 1160x560 Center" -}}
+{{- $logo = $logo.Process "resize 420x" -}}
+{{- $img := $logo | images.Filter (images.Padding 40 (sub 1200 480) (sub 635 $logo.Height) 60 $orange) -}}
+
+{{- $start := time.AsTime .Params.eventDate -}}
+{{- $time := $start | time.Format ":time_short" -}}
+{{- with .Params.eventEnd -}}
+  {{- $end := time.AsTime . -}}
+  {{- if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") -}}
+    {{- $time = printf "%s – %s" $time ($end | time.Format ":time_short") -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $filters := slice
+  (images.Text ($start | time.Format ":date_full") (dict "font" $bold "size" 36 "color" $ink "x" 520 "y" 74))
+  (images.Text $time (dict "font" $regular "size" 36 "color" $ink "x" 520 "y" 128))
+  (images.Text .Title (dict "font" $bold "size" 76 "color" $ink "x" 60 "y" 290 "linespacing" 4))
+-}}
+{{- with .Params.location -}}
+  {{- $filters = $filters | append (images.Text . (dict "font" $regular "size" 32 "color" $ink "x" 60 "y" 545 "linespacing" 6)) -}}
+{{- end -}}
+
+{{- return images.Filter $filters $img -}}

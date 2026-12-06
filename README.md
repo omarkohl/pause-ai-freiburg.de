@@ -57,6 +57,11 @@ translationKey: "2026-11-stammtisch"
 ---
 ```
 
+Each event page gets its own social share preview (title with date,
+description with time and location, and a PNG image built by Hugo from
+`static/images/og-image.png` and the Noto Sans fonts in `assets/fonts/`).
+See `layouts/_partials/event_share.html`.
+
 Events are split into *upcoming* and *past* at build time. The home page shows
 the next three upcoming events. CI rebuilds the site daily so that past events
 move to the "past" list automatically.

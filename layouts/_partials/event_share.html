@@ -1,0 +1,17 @@
+{{- /*
+Share preview (Open Graph, Twitter card, meta description) for an event page:
+title with date, description with date, time and location, generated image.
+Returns false for other pages.
+*/ -}}
+{{- $share := false -}}
+{{- if and .IsPage .Params.eventDate -}}
+  {{- $start := time.AsTime .Params.eventDate -}}
+  {{- $description := partial "event_meta.html" . | plainify | htmlUnescape | replaceRE `[\s\x{00A0}]+` " " | strings.TrimSpace -}}
+  {{- with .Params.summary }}{{ $description = printf "%s. %s" $description . }}{{ end -}}
+  {{- $share = dict
+    "title" (printf "%s – %s" .Title ($start | time.Format ":date_long"))
+    "description" $description
+    "image" (partial "event_share_image.html" .)
+  -}}
+{{- end -}}
+{{- return $share -}}
