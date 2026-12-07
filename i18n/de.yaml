@@ -18,3 +18,5 @@
   translation: "Details"
 - id: featured_tag
   translation: "Komm vorbei!"
+- id: add_to_calendar
+  translation: "Zum Kalender hinzufügen"

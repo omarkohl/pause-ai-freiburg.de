@@ -18,3 +18,5 @@
   translation: "Details"
 - id: featured_tag
   translation: "Join us!"
+- id: add_to_calendar
+  translation: "Add to calendar"

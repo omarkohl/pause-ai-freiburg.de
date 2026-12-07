@@ -1,0 +1,50 @@
+{{- /*
+iCalendar file (index.ics) for one event, for "Add to calendar" links.
+Times are in UTC. Lines end with CRLF and are folded (RFC 5545).
+*/ -}}
+{{- $utc := "20060102T150405Z" -}}
+{{- $start := time.AsTime .Params.eventDate -}}
+{{- $description := slice -}}
+{{- with .Params.summary }}{{ $description = $description | append . }}{{ end -}}
+{{- $description = $description | append .Permalink -}}
+
+{{- /* Each entry: name, value, and "text" if the value needs escaping. */ -}}
+{{- $props := slice
+  (dict "name" "BEGIN" "value" "VCALENDAR")
+  (dict "name" "VERSION" "value" "2.0")
+  (dict "name" "PRODID" "value" (printf "-//%s//%s" site.Title site.Language.Lang))
+  (dict "name" "CALSCALE" "value" "GREGORIAN")
+  (dict "name" "METHOD" "value" "PUBLISH")
+  (dict "name" "BEGIN" "value" "VEVENT")
+  (dict "name" "UID" "value" (printf "%s@%s" .Params.translationKey (urls.Parse site.BaseURL).Host))
+  (dict "name" "DTSTAMP" "value" (now.UTC.Format $utc))
+  (dict "name" "DTSTART" "value" ($start.UTC.Format $utc))
+-}}
+{{- with .Params.eventEnd -}}
+  {{- $props = $props | append (dict "name" "DTEND" "value" ((time.AsTime .).UTC.Format $utc)) -}}
+{{- end -}}
+{{- $props = $props | append (dict "name" "SUMMARY" "value" .Title "text" true) -}}
+{{- with .Params.location -}}
+  {{- $props = $props | append (dict "name" "LOCATION" "value" . "text" true) -}}
+{{- end -}}
+{{- $props = $props | append
+  (dict "name" "DESCRIPTION" "value" (delimit $description "\n\n") "text" true)
+  (dict "name" "URL" "value" .Permalink)
+  (dict "name" "END" "value" "VEVENT")
+  (dict "name" "END" "value" "VCALENDAR")
+-}}
+
+{{- $lines := slice -}}
+{{- range $props -}}
+  {{- $value := .value -}}
+  {{- if .text -}}
+    {{- $value = replace $value "\\" "\\\\" | replaceRE "([;,])" "\\$1" | replaceRE "\r?\n" "\\n" -}}
+  {{- end -}}
+  {{- $line := printf "%s:%s" .name $value -}}
+  {{- /* Fold at 60 characters, so a line stays below 75 bytes for most text. */ -}}
+  {{- $n := strings.RuneCount $line -}}
+  {{- range seq 0 (div (sub $n 1) 60) -}}
+    {{- $lines = $lines | append (printf "%s%s" (cond (gt . 0) " " "") (substr $line (mul . 60) 60)) -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $lines "\r\n" }}{{ "\r\n" -}}

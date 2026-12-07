@@ -14,6 +14,9 @@
   {{- end }}
   <div class="featured-event-actions">
     <a class="featured-event-button" href="{{ .RelPermalink }}">{{ i18n "event_details" }} →</a>
+    {{- with .OutputFormats.Get "calendar" }}
+    <a class="featured-event-button" href="{{ .RelPermalink }}">📅 {{ i18n "add_to_calendar" }}</a>
+    {{- end }}
   </div>
 </section>
 {{- end -}}
