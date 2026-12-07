@@ -1,0 +1,70 @@
+{{- /*
+Returns an iCalendar document (RFC 5545) with one VEVENT per event page.
+Times are in UTC. Lines end with CRLF and are folded.
+
+Parameters (dict):
+  events: slice of event pages
+  name:   optional calendar name, for subscriptions (calendar feed)
+
+Each event's UID comes from its translationKey (see event_calendar.html).
+Calendar apps use the UID to update an event. An event that is no longer in a
+subscribed feed is removed from the calendar.
+*/ -}}
+{{- $utc := "20060102T150405Z" -}}
+{{- $dtstamp := now.UTC.Format $utc -}}
+
+{{- /* Each entry: name, value, and "text" if the value needs escaping. */ -}}
+{{- $props := slice
+  (dict "name" "BEGIN" "value" "VCALENDAR")
+  (dict "name" "VERSION" "value" "2.0")
+  (dict "name" "PRODID" "value" (printf "-//%s//%s" site.Title site.Language.Lang))
+  (dict "name" "CALSCALE" "value" "GREGORIAN")
+  (dict "name" "METHOD" "value" "PUBLISH")
+-}}
+{{- with .name -}}
+  {{- $props = $props | append
+    (dict "name" "NAME" "value" . "text" true)
+    (dict "name" "X-WR-CALNAME" "value" . "text" true)
+    (dict "name" "REFRESH-INTERVAL;VALUE=DURATION" "value" "PT12H")
+    (dict "name" "X-PUBLISHED-TTL" "value" "PT12H")
+  -}}
+{{- end -}}
+
+{{- range .events -}}
+  {{- $e := partial "event_calendar.html" . -}}
+  {{- $props = $props | append
+    (dict "name" "BEGIN" "value" "VEVENT")
+    (dict "name" "UID" "value" $e.uid)
+    (dict "name" "DTSTAMP" "value" $dtstamp)
+    (dict "name" "LAST-MODIFIED" "value" (.Lastmod.UTC.Format $utc))
+    (dict "name" "DTSTART" "value" ($e.start.Format $utc))
+  -}}
+  {{- if .Params.eventEnd -}}
+    {{- $props = $props | append (dict "name" "DTEND" "value" ($e.end.Format $utc)) -}}
+  {{- end -}}
+  {{- $props = $props | append (dict "name" "SUMMARY" "value" $e.title "text" true) -}}
+  {{- with $e.location -}}
+    {{- $props = $props | append (dict "name" "LOCATION" "value" . "text" true) -}}
+  {{- end -}}
+  {{- $props = $props | append
+    (dict "name" "DESCRIPTION" "value" $e.description "text" true)
+    (dict "name" "URL" "value" $e.url)
+    (dict "name" "END" "value" "VEVENT")
+  -}}
+{{- end -}}
+{{- $props = $props | append (dict "name" "END" "value" "VCALENDAR") -}}
+
+{{- $lines := slice -}}
+{{- range $props -}}
+  {{- $value := .value -}}
+  {{- if .text -}}
+    {{- $value = replace $value "\\" "\\\\" | replaceRE "([;,])" "\\$1" | replaceRE "\r?\n" "\\n" -}}
+  {{- end -}}
+  {{- $line := printf "%s:%s" .name $value -}}
+  {{- /* Fold at 60 characters, so a line stays below 75 bytes for most text. */ -}}
+  {{- $n := strings.RuneCount $line -}}
+  {{- range seq 0 (div (sub $n 1) 60) -}}
+    {{- $lines = $lines | append (printf "%s%s" (cond (gt . 0) " " "") (substr $line (mul . 60) 60)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return printf "%s\r\n" (delimit $lines "\r\n") -}}

@@ -6,6 +6,7 @@ Parameters (dict):
   class: CSS classes of the menu button
   items: slice of dicts with "name", "url" and optional "external" (opens in
          a new tab)
+  note:  optional HTML below the links
 */ -}}
 <details class="calendar-menu">
   <summary class="{{ .class }}">{{ .label }}</summary>
@@ -14,4 +15,7 @@ Parameters (dict):
     <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>
     {{- end }}
   </ul>
+  {{- with .note }}
+  <p class="calendar-menu-note">{{ . }}</p>
+  {{- end }}
 </details>

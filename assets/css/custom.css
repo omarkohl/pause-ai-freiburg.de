@@ -246,3 +246,12 @@
   text-decoration-line: underline;
   text-decoration-thickness: from-font;
 }
+.calendar-menu-note {
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #6b7280;
+}
+.calendar-menu-note code {
+  word-break: break-all;
+}

@@ -7,6 +7,7 @@
           <h1>{{ .Title }}</h1>
           {{ with .Description }}<p>{{ . | markdownify }}</p>{{ end }}
           {{ .Content }}
+          {{ partial "subscribe_calendar.html" . }}
           {{ $events := partial "events.html" .RegularPages }}
           <h2>{{ i18n "upcoming_events" }}</h2>
           {{ with $events.upcoming }}

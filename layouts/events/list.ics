@@ -1,0 +1,9 @@
+{{- /*
+iCalendar feed (index.ics) of all events of a language, for "Subscribe to
+calendar". Calendar apps reload it, so new, changed and deleted events show
+up there automatically.
+*/ -}}
+{{- partial "ical.html" (dict
+  "name" (printf "%s – %s" site.Title .Title)
+  "events" (sort .RegularPages "Params.eventDate")
+) -}}

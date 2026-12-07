@@ -1,0 +1,24 @@
+{{- /*
+"Subscribe to calendar" menu for the events section: links that subscribe
+Google Calendar, Apple Calendar and Outlook to the section's index.ics feed.
+*/ -}}
+{{- with .OutputFormats.Get "calendar" -}}
+{{- /* Hugo's calendar output format has webcal:// permalinks. */ -}}
+{{- $webcal := .Permalink -}}
+{{- $https := replaceRE `^webcal://` "https://" $webcal -}}
+{{- $name := printf "%s – %s" site.Title $.Title -}}
+{{- $outlook := replace (querify "url" $https "name" $name) "+" "%20" -}}
+<div class="event-actions">
+{{ partial "calendar_menu.html" (dict
+  "label" (printf "📅 %s" (i18n "subscribe_calendar"))
+  "class" "calendar-menu-link"
+  "items" (slice
+    (dict "name" "Google Calendar" "url" (printf "https://calendar.google.com/calendar/render?cid=%s" ($webcal | urlquery)) "external" true)
+    (dict "name" (i18n "calendar_apple") "url" ($webcal | safeURL))
+    (dict "name" "Outlook.com" "url" (printf "https://outlook.live.com/calendar/0/addfromweb?%s" $outlook) "external" true)
+    (dict "name" "Microsoft 365" "url" (printf "https://outlook.office.com/calendar/0/addfromweb?%s" $outlook) "external" true)
+  )
+  "note" (printf "%s<br><code>%s</code>" (i18n "subscribe_calendar_note") $https | safeHTML)
+) }}
+</div>
+{{- end -}}

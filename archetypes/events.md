@@ -14,5 +14,6 @@ summary: ""
 # one. A page resource or a path below static/images. 1200x675 recommended.
 # images: ["/images/events/my-event.png"]
 # Same value in every language version, so Hugo links the translations.
+# Also the event's calendar ID: do not change it after publishing.
 translationKey: ""
 ---

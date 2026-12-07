@@ -26,3 +26,9 @@
   translation: "Link copied"
 - id: calendar_apple_other
   translation: "Apple Calendar / other (.ics)"
+- id: subscribe_calendar
+  translation: "Subscribe to calendar"
+- id: calendar_apple
+  translation: "Apple Calendar"
+- id: subscribe_calendar_note
+  translation: "New and changed events then show up in your calendar automatically. Other apps: subscribe to this address:"

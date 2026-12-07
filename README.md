@@ -74,6 +74,17 @@ Each event page has an "Add to calendar" menu (Google Calendar, Outlook.com,
 Microsoft 365, and an `index.ics` file for Apple Calendar and others) and a
 "Share" button (system share menu, else copy link).
 
+The events page has a "Subscribe to calendar" menu for a feed of all events
+(`/termine/index.ics`, `/en/events/index.ics`). Calendar apps reload it about
+every 12 hours. They identify each event by its `translationKey`, so:
+
+- To change an event (time, place, text), edit it. Subscribers get the change.
+- To cancel an event, delete its file. It disappears from subscribed calendars.
+- Do not change `translationKey` after publishing: subscribed calendars would
+  delete the event and add it again (personal reminders on it are lost).
+
+Events added one at a time ("Add to calendar") are copies and do not update.
+
 To promote an event (e.g. a demo), add `featured: true`. The next upcoming
 featured event is then shown in an orange banner on every page and in a large
 box on the home page, and is highlighted in the event lists. All of this stops
