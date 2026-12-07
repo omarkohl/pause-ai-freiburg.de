@@ -1,0 +1,37 @@
+{{- /*
+"Share" button for a page. Opens the system share menu (Web Share API) if
+the browser has one, else copies the link and shows "Link copied". Stays
+hidden without JavaScript or if neither works. Use at most once per page.
+*/ -}}
+<span class="share">
+  <button type="button" class="share-button hx:font-semibold" data-url="{{ .Permalink }}" data-title="{{ .Title }}" hidden>🔗 {{ i18n "share" }}</button>
+  <span class="share-status" role="status" aria-live="polite"></span>
+</span>
+<script>
+  (() => {
+    const button = document.currentScript.previousElementSibling.querySelector(".share-button");
+    const status = button.nextElementSibling;
+    const { url, title } = button.dataset;
+    if (!navigator.share && !navigator.clipboard) return;
+    button.hidden = false;
+    let timer;
+    button.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, url });
+        } catch {
+          // The user closed the menu (AbortError) or sharing failed: do nothing.
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        status.textContent = {{ i18n "link_copied" }};
+        clearTimeout(timer);
+        timer = setTimeout(() => (status.textContent = ""), 2000);
+      } catch {
+        // Clipboard access denied: do nothing.
+      }
+    });
+  })();
+</script>

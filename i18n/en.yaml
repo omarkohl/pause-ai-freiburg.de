@@ -20,3 +20,7 @@
   translation: "Join us!"
 - id: add_to_calendar
   translation: "Add to calendar"
+- id: share
+  translation: "Share"
+- id: link_copied
+  translation: "Link copied"

@@ -20,3 +20,7 @@
   translation: "Komm vorbei!"
 - id: add_to_calendar
   translation: "Zum Kalender hinzufügen"
+- id: share
+  translation: "Teilen"
+- id: link_copied
+  translation: "Link kopiert"
