@@ -24,3 +24,5 @@
   translation: "Share"
 - id: link_copied
   translation: "Link copied"
+- id: calendar_apple_other
+  translation: "Apple Calendar / other (.ics)"

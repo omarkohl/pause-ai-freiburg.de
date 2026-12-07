@@ -1,0 +1,25 @@
+{{- /*
+Calendar data of an event page, for .ics files and "Add to calendar" links.
+Returns a dict: uid, title, start, end (UTC times; end is the start if the
+event has no end), location, description (plain text), url.
+
+The UID comes from translationKey, so it stays the same when title, date or
+file name change. Calendar apps use it to update or remove the event.
+*/ -}}
+{{- $key := .Params.translationKey -}}
+{{- if not $key }}{{ errorf "%s: translationKey is required for events" .File.Path }}{{ end -}}
+{{- $start := (time.AsTime .Params.eventDate).UTC -}}
+{{- $end := $start -}}
+{{- with .Params.eventEnd }}{{ $end = (time.AsTime .).UTC }}{{ end -}}
+{{- $description := slice -}}
+{{- with .Params.summary }}{{ $description = $description | append . }}{{ end -}}
+{{- $description = $description | append .Permalink -}}
+{{- return dict
+  "uid" (printf "%s@%s" $key (urls.Parse site.BaseURL).Host)
+  "title" .Title
+  "start" $start
+  "end" $end
+  "location" (.Params.location | default "")
+  "description" (delimit $description "\n\n")
+  "url" .Permalink
+-}}

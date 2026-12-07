@@ -1,0 +1,17 @@
+{{- /*
+Drop-down menu of calendar links. Works without JavaScript.
+
+Parameters (dict):
+  label: text of the menu button
+  class: CSS classes of the menu button
+  items: slice of dicts with "name", "url" and optional "external" (opens in
+         a new tab)
+*/ -}}
+<details class="calendar-menu">
+  <summary class="{{ .class }}">{{ .label }}</summary>
+  <ul>
+    {{- range .items }}
+    <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</details>

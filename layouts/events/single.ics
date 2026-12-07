@@ -3,10 +3,7 @@ iCalendar file (index.ics) for one event, for "Add to calendar" links.
 Times are in UTC. Lines end with CRLF and are folded (RFC 5545).
 */ -}}
 {{- $utc := "20060102T150405Z" -}}
-{{- $start := time.AsTime .Params.eventDate -}}
-{{- $description := slice -}}
-{{- with .Params.summary }}{{ $description = $description | append . }}{{ end -}}
-{{- $description = $description | append .Permalink -}}
+{{- $e := partial "event_calendar.html" . -}}
 
 {{- /* Each entry: name, value, and "text" if the value needs escaping. */ -}}
 {{- $props := slice
@@ -16,20 +13,20 @@ Times are in UTC. Lines end with CRLF and are folded (RFC 5545).
   (dict "name" "CALSCALE" "value" "GREGORIAN")
   (dict "name" "METHOD" "value" "PUBLISH")
   (dict "name" "BEGIN" "value" "VEVENT")
-  (dict "name" "UID" "value" (printf "%s@%s" .Params.translationKey (urls.Parse site.BaseURL).Host))
+  (dict "name" "UID" "value" $e.uid)
   (dict "name" "DTSTAMP" "value" (now.UTC.Format $utc))
-  (dict "name" "DTSTART" "value" ($start.UTC.Format $utc))
+  (dict "name" "DTSTART" "value" ($e.start.Format $utc))
 -}}
 {{- with .Params.eventEnd -}}
-  {{- $props = $props | append (dict "name" "DTEND" "value" ((time.AsTime .).UTC.Format $utc)) -}}
+  {{- $props = $props | append (dict "name" "DTEND" "value" ($e.end.Format $utc)) -}}
 {{- end -}}
-{{- $props = $props | append (dict "name" "SUMMARY" "value" .Title "text" true) -}}
-{{- with .Params.location -}}
+{{- $props = $props | append (dict "name" "SUMMARY" "value" $e.title "text" true) -}}
+{{- with $e.location -}}
   {{- $props = $props | append (dict "name" "LOCATION" "value" . "text" true) -}}
 {{- end -}}
 {{- $props = $props | append
-  (dict "name" "DESCRIPTION" "value" (delimit $description "\n\n") "text" true)
-  (dict "name" "URL" "value" .Permalink)
+  (dict "name" "DESCRIPTION" "value" $e.description "text" true)
+  (dict "name" "URL" "value" $e.url)
   (dict "name" "END" "value" "VEVENT")
   (dict "name" "END" "value" "VCALENDAR")
 -}}

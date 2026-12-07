@@ -70,8 +70,9 @@ page resource. 1200x675 is recommended:
 images: ["/images/events/2027-01-16-demo-de.png"]
 ```
 
-Each event page also gets an `index.ics` file with an "Add to calendar" link,
-and a "Share" button (system share menu, else copy link).
+Each event page has an "Add to calendar" menu (Google Calendar, Outlook.com,
+Microsoft 365, and an `index.ics` file for Apple Calendar and others) and a
+"Share" button (system share menu, else copy link).
 
 To promote an event (e.g. a demo), add `featured: true`. The next upcoming
 featured event is then shown in an orange banner on every page and in a large

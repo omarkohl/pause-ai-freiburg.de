@@ -1,0 +1,41 @@
+{{- /*
+"Add to calendar" menu for an event page: Google Calendar, Outlook.com,
+Microsoft 365 and the event's .ics file (Apple Calendar and others).
+
+Parameters (dict):
+  page:  the event page
+  class: CSS classes of the menu button
+*/ -}}
+{{- with .page.OutputFormats.Get "calendar" -}}
+{{- $ics := .RelPermalink -}}
+{{- $e := partial "event_calendar.html" $.page -}}
+{{- /* querify encodes spaces as "+", which Outlook may show as is. A real "+"
+  is encoded as "%2B", so the replace below is safe. */ -}}
+{{- $google := querify
+  "action" "TEMPLATE"
+  "text" $e.title
+  "dates" (printf "%s/%s" ($e.start.Format "20060102T150405Z") ($e.end.Format "20060102T150405Z"))
+  "details" $e.description
+  "location" $e.location
+-}}
+{{- $outlook := querify
+  "rru" "addevent"
+  "subject" $e.title
+  "startdt" ($e.start.Format "2006-01-02T15:04:05Z")
+  "enddt" ($e.end.Format "2006-01-02T15:04:05Z")
+  "body" $e.description
+  "location" $e.location
+-}}
+{{- $google = replace $google "+" "%20" -}}
+{{- $outlook = replace $outlook "+" "%20" -}}
+{{- partial "calendar_menu.html" (dict
+  "label" (printf "📅 %s" (i18n "add_to_calendar"))
+  "class" $.class
+  "items" (slice
+    (dict "name" "Google Calendar" "url" (printf "https://calendar.google.com/calendar/render?%s" $google) "external" true)
+    (dict "name" (i18n "calendar_apple_other") "url" $ics)
+    (dict "name" "Outlook.com" "url" (printf "https://outlook.live.com/calendar/0/action/compose?%s" $outlook) "external" true)
+    (dict "name" "Microsoft 365" "url" (printf "https://outlook.office.com/calendar/0/action/compose?%s" $outlook) "external" true)
+  )
+) -}}
+{{- end -}}

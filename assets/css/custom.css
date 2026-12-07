@@ -146,6 +146,7 @@
 .featured-event-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0.75rem;
   margin-top: 1rem;
 }
@@ -158,14 +159,14 @@
   text-decoration: none;
   color: inherit;
 }
-.featured-event-button:first-child {
+.featured-event-actions > .featured-event-button:first-child {
   background: var(--pauseai-orange);
   color: #111;
 }
 .featured-event-button:hover {
   border-color: var(--pauseai-orange-hover);
 }
-.featured-event-button:first-child:hover {
+.featured-event-actions > .featured-event-button:first-child:hover {
   background: var(--pauseai-orange-hover);
 }
 
@@ -179,8 +180,9 @@
 .event-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem 1.5rem;
+  margin-top: 1.25em;
 }
 /* Same look as a link in .content */
 .share-button {
@@ -193,4 +195,54 @@
   margin-left: 0.5rem;
   font-size: 0.875rem;
   color: #6b7280;
+}
+
+/* Drop-down menu of calendar links (see calendar_menu.html). It opens below
+   its button and pushes the content down, so it needs no JavaScript. */
+.calendar-menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+.calendar-menu summary::-webkit-details-marker {
+  display: none;
+}
+.calendar-menu summary::after {
+  content: " ▾";
+}
+.calendar-menu[open] summary::after {
+  content: " ▴";
+}
+.calendar-menu ul {
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+.dark .calendar-menu ul {
+  border-color: #404040;
+  background: #171717;
+}
+.calendar-menu li {
+  margin: 0;
+}
+.calendar-menu li a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+.calendar-menu li a:hover {
+  background: rgb(0 0 0 / 0.05);
+}
+.dark .calendar-menu li a:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+/* Menu button on the event page: same look as a link in .content */
+.calendar-menu-link {
+  font-weight: 600;
+  color: var(--hx-color-primary-600);
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
 }

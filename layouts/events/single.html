@@ -8,14 +8,12 @@
         <div class="content">
           <h1>{{ .Title }}</h1>
           <p class="hx:text-gray-500 hx:dark:text-gray-400">{{ partial "event_meta.html" . }}</p>
-          <p class="event-actions">
+          <div class="event-actions">
           {{- if (time.AsTime (.Params.eventEnd | default .Params.eventDate)).After now }}
-            {{- with .OutputFormats.Get "calendar" }}
-            <a class="hx:font-semibold hx:text-primary-600" href="{{ .RelPermalink }}">📅 {{ i18n "add_to_calendar" }}</a>
-            {{- end }}
+            {{ partial "add_to_calendar.html" (dict "page" . "class" "calendar-menu-link") }}
           {{- end }}
             {{ partial "share_button.html" . }}
-          </p>
+          </div>
           {{ .Content }}
         </div>
       </main>
