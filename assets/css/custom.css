@@ -255,3 +255,15 @@
 .calendar-menu-note code {
   word-break: break-all;
 }
+
+/* Mobile menu. Hextra's sidebar assumes its own 2rem sticky banner, but our
+   banner (see banner.html) is taller and scrolls away. So, while the menu is
+   open, pin the navbar to the top and let the menu cover the banner. */
+:root {
+  --hextra-banner-height: 0px;
+}
+@media (max-width: 767px) {
+  body:has(.hextra-hamburger-menu[aria-expanded="true"]) .hextra-nav-container {
+    position: fixed;
+  }
+}
