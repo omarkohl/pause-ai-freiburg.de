@@ -49,3 +49,128 @@
   border-color: var(--pauseai-orange) !important;
   color: #ffc98a !important;
 }
+
+/* Featured event banner above the navbar (see layouts/_partials/banner.html).
+   Not sticky: it scrolls away. Wraps on narrow screens. */
+.featured-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  row-gap: 0.125rem;
+  padding: 0.625rem 1rem;
+  background: var(--pauseai-orange);
+  color: #111;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+.featured-banner:hover {
+  background: var(--pauseai-orange-hover);
+}
+.featured-banner > span + span::before {
+  content: "·";
+  display: inline-block; /* not underlined with the call to action */
+  margin-right: 0.5rem;
+}
+.featured-banner-title,
+.featured-banner-cta {
+  font-weight: 700;
+}
+.featured-banner-cta {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media print {
+  .featured-banner {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  /* Put the call to action on its own line. */
+  .featured-banner-cta {
+    flex-basis: 100%;
+  }
+  .featured-banner > .featured-banner-cta::before {
+    content: none;
+  }
+}
+
+/* Featured event box on the home page (see featured-event shortcode). */
+.featured-event {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--pauseai-orange);
+  border-left-width: 8px;
+  border-radius: 0.75rem;
+  background: #fff4e6;
+  color: #111;
+}
+.dark .featured-event {
+  background: rgb(255 148 22 / 0.12);
+  color: #f5f5f5;
+}
+.featured-event-label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9a4a00;
+}
+.dark .featured-event-label {
+  color: #ffb766;
+}
+.featured-event-title {
+  margin-top: 0.25rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.featured-event-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.featured-event-meta {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+}
+.featured-event-cta {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.featured-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.featured-event-button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--pauseai-orange);
+  border-radius: 9999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+}
+.featured-event-button:first-child {
+  background: var(--pauseai-orange);
+  color: #111;
+}
+.featured-event-button:hover {
+  border-color: var(--pauseai-orange-hover);
+}
+.featured-event-button:first-child:hover {
+  background: var(--pauseai-orange-hover);
+}
+
+/* Upcoming featured events in event lists: only they get a card tag
+   (see layouts/_partials/event_list.html). */
+.hextra-card:has(.hextra-card-tag) {
+  border: 2px solid var(--pauseai-orange);
+}

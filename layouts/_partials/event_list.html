@@ -1,8 +1,13 @@
-{{- /* Renders the event pages in the context as Hextra cards. */ -}}
+{{- /* Renders the event pages in the context as Hextra cards. Upcoming
+featured events get a tag, which custom.css also uses for an orange border. */ -}}
 {{- $cards := "" }}
 {{- range . }}
   {{- $subtitle := partial "event_meta.html" . | plainify | htmlUnescape }}
   {{- with .Summary }}{{ $subtitle = printf "%s<br>%s" $subtitle (. | plainify | htmlUnescape) }}{{ end }}
-  {{- $cards = printf "%s%s" $cards (partial "shortcodes/card" (dict "page" . "link" .RelPermalink "title" .Title "subtitle" $subtitle "icon" "calendar")) }}
+  {{- $card := dict "page" . "link" .RelPermalink "title" .Title "subtitle" $subtitle "icon" "calendar" }}
+  {{- if and .Params.featured ((time.AsTime (.Params.eventEnd | default .Params.eventDate)).After now) }}
+    {{- $card = merge $card (dict "tag" (i18n "featured_tag") "tagColor" "orange") }}
+  {{- end }}
+  {{- $cards = printf "%s%s" $cards (partial "shortcodes/card" $card) }}
 {{- end }}
 {{- partial "shortcodes/cards" (dict "cols" 1 "content" ($cards | safeHTML)) }}

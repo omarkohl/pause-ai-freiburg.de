@@ -21,6 +21,8 @@ translationKey: "home"
 {{< /hextra/hero-subtitle >}}
 </div>
 
+{{< featured-event >}}
+
 <div class="hero-actions hx:mb-6">
 {{< hextra/hero-button text="Get involved" link="/en/join/" >}}
 {{< hextra/hero-button text="Join our WhatsApp group" link="https://chat.whatsapp.com/GxmgVt6B35h1zEvRDpoUqr" >}}

@@ -1,0 +1,19 @@
+{{- /*
+  Large box for the next featured event (see featured_event.html).
+  Renders nothing if there is none.
+
+  @example {{< featured-event >}}
+*/ -}}
+{{- with partialCached "featured_event.html" . site.Language.Lang -}}
+<section class="featured-event">
+  <p class="featured-event-label">{{ i18n "featured_label" }}</p>
+  <h2 class="featured-event-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p class="featured-event-meta">{{ partial "event_meta.html" . }}</p>
+  {{- with .Params.callToAction }}
+  <p class="featured-event-cta">{{ . }}</p>
+  {{- end }}
+  <div class="featured-event-actions">
+    <a class="featured-event-button" href="{{ .RelPermalink }}">{{ i18n "event_details" }} →</a>
+  </div>
+</section>
+{{- end -}}

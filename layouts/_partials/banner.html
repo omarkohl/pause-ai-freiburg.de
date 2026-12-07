@@ -1,0 +1,17 @@
+{{- /*
+Replaces the Hextra banner: announces the next featured event (see
+featured_event.html) on every page. Not sticky, so it scrolls away.
+*/ -}}
+{{- with partialCached "featured_event.html" . site.Language.Lang -}}
+  {{- $start := time.AsTime .Params.eventDate -}}
+  <a class="featured-banner" href="{{ .RelPermalink }}">
+    <span class="featured-banner-title">{{ .Title }}</span>
+    <span>{{ $start | time.Format (i18n "featured_date_format") }}, {{ $start | time.Format ":time_short" }}</span>
+    {{- with .Params.shortLocation }}
+    <span>{{ . }}</span>
+    {{- end }}
+    {{- with .Params.callToAction }}
+    <span class="featured-banner-cta">{{ . }} →</span>
+    {{- end }}
+  </a>
+{{- end -}}

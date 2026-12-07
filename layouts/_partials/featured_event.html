@@ -1,0 +1,11 @@
+{{- /*
+Returns the next upcoming event of the current language with "featured: true"
+in its front matter, or false. Shown in the banner and on the home page.
+*/ -}}
+{{- $featured := false -}}
+{{- with index (where site.Sections "Type" "events") 0 -}}
+  {{- with where (partial "events.html" .RegularPages).upcoming "Params.featured" true -}}
+    {{- $featured = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- return $featured -}}
