@@ -5,6 +5,9 @@ eventDate: {{ now.Format "2006-01-02" }}T18:00:00+02:00
 # eventEnd: {{ now.Format "2006-01-02" }}T20:00:00+02:00
 location: ""
 summary: ""
+# Optional share preview image (one per language), instead of the generated
+# one. A page resource or a path below static/images. 1200x675 recommended.
+# images: ["/images/events/my-event.png"]
 # Same value in every language version, so Hugo links the translations.
 translationKey: ""
 ---

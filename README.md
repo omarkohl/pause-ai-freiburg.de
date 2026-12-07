@@ -62,6 +62,14 @@ description with time and location, and a PNG image built by Hugo from
 `static/images/og-image.png` and the Noto Sans fonts in `assets/fonts/`).
 See `layouts/_partials/event_share.html`.
 
+To use your own image instead, set `images` in the front matter of each
+language version (they can differ). Give a path below `static/images/` or a
+page resource. 1200x675 is recommended:
+
+```yaml
+images: ["/images/events/2027-01-16-demo-de.png"]
+```
+
 Events are split into *upcoming* and *past* at build time. The home page shows
 the next three upcoming events. CI rebuilds the site daily so that past events
 move to the "past" list automatically.

@@ -1,17 +1,27 @@
 {{- /*
 Share preview (Open Graph, Twitter card, meta description) for an event page:
-title with date, description with date, time and location, generated image.
-Returns false for other pages.
+title with date, description with date, time and location, and an image.
+The image is the first entry of the page's "images" front matter (a page
+resource, or a path below static/images such as "/images/events/x.png"), else
+a generated one. Returns false for other pages.
 */ -}}
 {{- $share := false -}}
 {{- if and .IsPage .Params.eventDate -}}
   {{- $start := time.AsTime .Params.eventDate -}}
   {{- $description := partial "event_meta.html" . | plainify | htmlUnescape | replaceRE `[\s\x{00A0}]+` " " | strings.TrimSpace -}}
   {{- with .Params.summary }}{{ $description = printf "%s. %s" $description . }}{{ end -}}
+  {{- $image := false -}}
+  {{- with .Params.images -}}
+    {{- $path := index . 0 -}}
+    {{- $image = or ($.Resources.Get $path) (resources.Get (strings.TrimPrefix "/" $path)) -}}
+    {{- if not $image }}{{ errorf "%s: image %q not found" $.File.Path $path }}{{ end -}}
+  {{- else -}}
+    {{- $image = partial "event_share_image.html" . -}}
+  {{- end -}}
   {{- $share = dict
     "title" (printf "%s – %s" .Title ($start | time.Format ":date_long"))
     "description" $description
-    "image" (partial "event_share_image.html" .)
+    "image" $image
   -}}
 {{- end -}}
 {{- return $share -}}
