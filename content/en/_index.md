@@ -4,7 +4,7 @@ layout: hextra-home
 translationKey: "home"
 ---
 
-{{< hextra/hero-badge link="https://pauseai.info" class="pauseai-badge" >}}
+{{< hextra/hero-badge class="pauseai-badge" >}}
   Local group of PauseAI
 {{< /hextra/hero-badge >}}
 

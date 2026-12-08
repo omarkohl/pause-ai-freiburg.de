@@ -31,23 +31,16 @@
   background-color: var(--pauseai-orange-hover);
 }
 
-/* "Local group of PauseAI" badge */
+/* "Local group of PauseAI" badge (no link, so no hover style) */
 .pauseai-badge {
   background-color: #fff4e6 !important;
   border-color: #ffd4a3 !important;
   color: #9a4a00 !important;
 }
-.pauseai-badge:hover {
-  border-color: var(--pauseai-orange) !important;
-}
 .dark .pauseai-badge {
   background-color: rgb(255 148 22 / 0.12) !important;
   border-color: rgb(255 148 22 / 0.35) !important;
   color: #ffb766 !important;
-}
-.dark .pauseai-badge:hover {
-  border-color: var(--pauseai-orange) !important;
-  color: #ffc98a !important;
 }
 
 /* Featured event banner above the navbar (see layouts/_partials/banner.html).
