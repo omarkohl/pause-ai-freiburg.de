@@ -20,12 +20,25 @@ in a secure and stable website (Art. 6 (1) (f) GDPR). GitHub is certified under
 the EU-US Data Privacy Framework. For details, see the
 [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-## No cookies, no tracking
+## No cookies
 
-We use no cookies and no analytics, and we load no content from other servers
-(e.g. fonts). Your browser stores your choice of light or dark theme locally
-(local storage). This information does not leave your device (§ 25 (2) no. 2
-TDDDG).
+We use no cookies. Your browser stores your choice of light or dark theme
+locally (local storage). This information does not leave your device (§ 25 (2)
+no. 2 TDDDG).
+
+## Visitor statistics with GoatCounter
+
+To see which pages are visited and how often, we use
+[GoatCounter](https://www.goatcounter.com/) (Martin Tournoij, Ireland). Your
+browser loads a small script from `gc.zgo.at`. For each page view, it sends
+the page address, the referring page (referrer), your browser, your operating
+system, your language and your screen width to GoatCounter. Your IP address is
+used only to find your country. It is not stored. GoatCounter sets no cookies
+and stores nothing in your browser. We see only totals and cannot identify
+you. The data is kept on Hetzner servers in Germany and Finland. The legal
+basis is our legitimate interest in understanding how our website is used
+(Art. 6 (1) (f) GDPR). For details, see the
+[GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
 
 ## Links to other websites
 
@@ -45,4 +58,4 @@ authority (Art. 77), e.g. the
 [State Commissioner for Data Protection and Freedom of Information
 Baden-Württemberg](https://www.baden-wuerttemberg.datenschutz.de/).
 
-Last updated: October 2026
+Last updated: December 2026

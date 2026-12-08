@@ -19,12 +19,27 @@ lit. f DSGVO). GitHub ist nach dem EU-US Data Privacy Framework zertifiziert.
 Details findest du in der
 [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 
-## Keine Cookies, kein Tracking
+## Keine Cookies
 
-Wir verwenden keine Cookies, keine Analyse-Werkzeuge und laden keine Inhalte
-von fremden Servern (z. B. Schriftarten). Deine Wahl zwischen hellem und
-dunklem Design speichert dein Browser lokal (Local Storage). Diese Information
-verlässt dein Gerät nicht (§ 25 Abs. 2 Nr. 2 TDDDG).
+Wir verwenden keine Cookies. Deine Wahl zwischen hellem und dunklem Design
+speichert dein Browser lokal (Local Storage). Diese Information verlässt dein
+Gerät nicht (§ 25 Abs. 2 Nr. 2 TDDDG).
+
+## Besucherstatistik mit GoatCounter
+
+Um zu sehen, welche Seiten wie oft besucht werden, verwenden wir
+[GoatCounter](https://www.goatcounter.com/) (Martin Tournoij, Irland). Dazu
+lädt dein Browser ein kleines Skript von `gc.zgo.at` und sendet bei jedem
+Seitenaufruf die Adresse der Seite, die verweisende Seite (Referrer), deinen
+Browser, dein Betriebssystem, deine Sprache und deine Bildschirmbreite an
+GoatCounter. Aus deiner IP-Adresse wird nur das Land bestimmt. Die IP-Adresse
+wird nicht gespeichert. GoatCounter setzt keine Cookies und speichert nichts
+in deinem Browser. Wir sehen nur zusammengefasste Zahlen und können dich
+nicht erkennen. Die Daten liegen auf Servern von Hetzner in Deutschland und
+Finnland. Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung
+unserer Website zu verstehen (Art. 6 Abs. 1 lit. f DSGVO). Details findest du
+in der [Datenschutzerklärung von
+GoatCounter](https://www.goatcounter.com/help/privacy).
 
 ## Links zu anderen Websites
 
@@ -45,4 +60,4 @@ dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77), z. B. beim
 [Landesbeauftragten für den Datenschutz und die Informationsfreiheit
 Baden-Württemberg](https://www.baden-wuerttemberg.datenschutz.de/).
 
-Stand: Oktober 2026
+Stand: Dezember 2026
