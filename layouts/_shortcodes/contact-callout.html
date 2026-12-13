@@ -1,9 +1,10 @@
-{{- /* Box with the WhatsApp link and QR code, else the email address (params.local in hugo.toml). */ -}}
+{{- /* Box with the WhatsApp link, QR code and email address, or only the email address if there is no WhatsApp group (params.local in hugo.toml). */ -}}
 {{- $content := i18n "contact_email" (dict "email" site.Params.local.email) | markdownify -}}
 {{- with site.Params.local.whatsapp -}}
   {{- $text := i18n "contact_whatsapp" (dict "url" .) | markdownify -}}
+  {{- $email := i18n "contact_no_whatsapp" (dict "email" site.Params.local.email) | markdownify -}}
   {{- $qr := images.QR . | resources.Copy "images/whatsapp-qr.png" -}}
-  {{- $content = printf `<p>%s</p><img src="%s" alt="%s" width="180" height="180" style="margin-top:1rem">` $text $qr.RelPermalink (i18n "contact_whatsapp_qr") | safeHTML -}}
+  {{- $content = printf `<p>%s</p><img src="%s" alt="%s" width="180" height="180" style="margin-top:1rem"><p style="margin-top:1rem">%s</p>` $text $qr.RelPermalink (i18n "contact_whatsapp_qr") $email | safeHTML -}}
 {{- end -}}
 {{- partial "shortcodes/callout.html" (dict
   "content" $content

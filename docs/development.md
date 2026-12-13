@@ -45,7 +45,7 @@ other local data into templates or general pages. Put them in `hugo.toml`
 | `{{< group-name >}}`          | `title`                               |
 | `{{< param "local.email" >}}` | A value from `[params.local]`         |
 | `{{< contact-button >}}`      | WhatsApp button, else email button    |
-| `{{< contact-callout >}}`     | WhatsApp link and QR code, else email |
+| `{{< contact-callout >}}`     | WhatsApp link, QR code and email      |
 | `{{% if-statistics %}}…`      | Content only if `goatcounter` is set  |
 
 ## Content details

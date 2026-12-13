@@ -42,3 +42,5 @@
   translation: "Write to us"
 - id: contact_email
   translation: "**Write to us at [{{ .email }}](mailto:{{ .email }})** to stay up to date and meet us."
+- id: contact_no_whatsapp
+  translation: "No WhatsApp? Write to us at [{{ .email }}](mailto:{{ .email }})."
