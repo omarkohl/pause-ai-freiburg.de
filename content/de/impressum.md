@@ -12,8 +12,8 @@ Weisestr. 23
 
 ## Kontakt
 
-Email: omar@pause-ai-freiburg.de
+Email: [{{< param "local.email" >}}](mailto:{{< param "local.email" >}})
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-Omar Kohl, Anschrift wie oben.
+{{< param "local.contactName" >}}, Anschrift wie oben.

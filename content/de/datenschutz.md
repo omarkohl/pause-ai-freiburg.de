@@ -25,6 +25,7 @@ Wir verwenden keine Cookies. Deine Wahl zwischen hellem und dunklem Design
 speichert dein Browser lokal (Local Storage). Diese Information verlässt dein
 Gerät nicht (§ 25 Abs. 2 Nr. 2 TDDDG).
 
+{{% if-statistics %}}
 ## Besucherstatistik mit GoatCounter
 
 Um zu sehen, welche Seiten wie oft besucht werden, verwenden wir
@@ -40,6 +41,7 @@ Finnland. Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung
 unserer Website zu verstehen (Art. 6 Abs. 1 lit. f DSGVO). Details findest du
 in der [Datenschutzerklärung von
 GoatCounter](https://www.goatcounter.com/help/privacy).
+{{% /if-statistics %}}
 
 ## Links zu anderen Websites
 

@@ -30,6 +30,16 @@ timeZone = "Europe/Berlin"
   [markup.goldmark.renderer]
     unsafe = true # needed for the HTML in the Hextra landing page
 
+# Details of the local group. Pages and templates read them from here.
+# See docs/new-city.md (docs/new-city.de.md).
+[params.local]
+  contactName = "Omar Kohl" # legally responsible person, shown in the imprint
+  email = "omar@pause-ai-freiburg.de"
+  # Invite link. Leave empty ("") to show the email address instead.
+  whatsapp = "https://chat.whatsapp.com/GxmgVt6B35h1zEvRDpoUqr"
+  # Visitor statistics: the "xyz" in xyz.goatcounter.com. Leave empty ("") for none.
+  goatcounter = "pause-ai-freiburg"
+
 [params]
   images = ["/images/og-image.png"] # social share preview (1200x675)
   [params.navbar]

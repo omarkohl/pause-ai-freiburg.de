@@ -9,7 +9,7 @@ translationKey: "faq"
 PauseAI ist eine internationale Bewegung von Freiwilligen. Wir setzen uns dafür
 ein, dass die Entwicklung der leistungsfähigsten KI-Systeme pausiert wird, bis
 wir wissen, wie wir sie sicher und unter demokratischer Kontrolle bauen können.
-PauseAI Freiburg ist eine lokale Gruppe von
+{{< group-name >}} ist eine lokale Gruppe von
 [PauseAI Deutschland](https://www.pause-ai.de/).
 
 ## Was genau fordert ihr?

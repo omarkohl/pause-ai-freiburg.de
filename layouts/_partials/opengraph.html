@@ -12,7 +12,7 @@
 {{- else }}
 {{/* Adapted from https://github.com/gohugoio/hugo/blob/v0.149.0/docs/layouts/_partials/opengraph/opengraph.html */}}
 
-<meta property="og:title" content="{{ .Title }}">
+<meta property="og:title" content="{{ .Title | default site.Title }}">
 <meta
   property="og:description"
   content="{{ with .Description }}

@@ -8,7 +8,7 @@ translationKey: "faq"
 
 PauseAI is an international movement of volunteers. We campaign for a pause on
 the development of the most powerful AI systems until we know how to build them
-safely and under democratic control. PauseAI Freiburg is a local group of
+safely and under democratic control. {{< group-name >}} is a local group of
 [PauseAI Germany](https://www.pause-ai.de/).
 
 ## What exactly do you ask for?

@@ -1,0 +1,8 @@
+{{- /* Button to the WhatsApp group, else to the email address (params.local in hugo.toml). */ -}}
+{{- $link := printf "mailto:%s" site.Params.local.email -}}
+{{- $text := i18n "contact_email_button" -}}
+{{- with site.Params.local.whatsapp -}}
+  {{- $link = . -}}
+  {{- $text = i18n "contact_whatsapp_button" -}}
+{{- end -}}
+{{- .Page.RenderString (printf `{{< hextra/hero-button text=%q link=%q >}}` $text $link) -}}

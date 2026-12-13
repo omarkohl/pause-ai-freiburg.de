@@ -32,3 +32,13 @@
   translation: "Apple Kalender"
 - id: subscribe_calendar_note
   translation: "Neue und geänderte Termine erscheinen dann automatisch in deinem Kalender. Andere Apps: diese Adresse abonnieren:"
+- id: contact_whatsapp_button
+  translation: "Zur WhatsApp-Gruppe"
+- id: contact_whatsapp
+  translation: "**[Tritt unserer WhatsApp-Gruppe bei]({{ .url }})**, um auf dem Laufenden zu bleiben und uns kennenzulernen."
+- id: contact_whatsapp_qr
+  translation: "QR-Code zum Beitritt zu unserer WhatsApp-Gruppe"
+- id: contact_email_button
+  translation: "Schreib uns"
+- id: contact_email
+  translation: "**Schreib uns an [{{ .email }}](mailto:{{ .email }})**, um auf dem Laufenden zu bleiben und uns kennenzulernen."

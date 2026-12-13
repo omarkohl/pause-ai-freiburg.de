@@ -1,0 +1,2 @@
+{{- /* Renders its content only if visitor statistics are on (params.local.goatcounter in hugo.toml). */ -}}
+{{- if site.Params.local.goatcounter }}{{ .Inner }}{{ end -}}

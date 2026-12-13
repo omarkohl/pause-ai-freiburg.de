@@ -26,6 +26,7 @@ We use no cookies. Your browser stores your choice of light or dark theme
 locally (local storage). This information does not leave your device (§ 25 (2)
 no. 2 TDDDG).
 
+{{% if-statistics %}}
 ## Visitor statistics with GoatCounter
 
 To see which pages are visited and how often, we use
@@ -39,6 +40,7 @@ you. The data is kept on Hetzner servers in Germany and Finland. The legal
 basis is our legitimate interest in understanding how our website is used
 (Art. 6 (1) (f) GDPR). For details, see the
 [GoatCounter privacy policy](https://www.goatcounter.com/help/privacy).
+{{% /if-statistics %}}
 
 ## Links to other websites
 

@@ -1,6 +1,6 @@
 ---
 title: "Events"
-description: "Meetups, talks and actions of PauseAI Freiburg. Everyone is welcome – no prior knowledge needed."
+description: "Meetups, talks and actions of our group. Everyone is welcome – no prior knowledge needed."
 translationKey: "events"
 # Also an index.ics feed of all events (see layouts/events/list.ics).
 outputs: ["html", "rss", "calendar"]
