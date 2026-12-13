@@ -35,6 +35,16 @@ jobs:
           # Full history for .GitInfo and .Lastmod.
           fetch-depth: 0
 
+      # Copies of this site must not publish Freiburg's contact details or
+      # count their visitors in Freiburg's statistics.
+      - name: Check that a copy uses its own details
+        if: github.repository != 'omarkohl/pause-ai-freiburg.de' && github.event_name != 'pull_request'
+        run: |
+          if grep -niE 'freiburg|omar kohl|GxmgVt6B35h1zEvRDpoUqr' hugo.toml; then
+            echo "::error file=hugo.toml::Not deployed: hugo.toml still has details of PauseAI Freiburg (see the lines above). Replace them with the details of your group. See docs/new-city.md."
+            exit 1
+          fi
+
       - name: Setup Pages
         id: pages
         if: github.event_name != 'pull_request'
@@ -74,12 +84,12 @@ jobs:
 
       - name: Build
         env:
-          BASE_URL: ${{ steps.pages.outputs.base_url || 'https://pause-ai-freiburg.de' }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           hugo build \
             --gc \
             --minify \
-            --baseURL "${BASE_URL}/" \
+            ${BASE_URL:+--baseURL "${BASE_URL}/"} \
             --cacheDir "${{ runner.temp }}/.cache/hugo"
 
       - name: Cache save
