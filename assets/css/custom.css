@@ -260,3 +260,11 @@
     position: fixed;
   }
 }
+
+/* Keep footnotes and references (id="lit-1" etc.) clear of the sticky navbar
+   when jumping to them. */
+.content [id^="fn:"],
+.content [id^="fnref"],
+.content [id^="lit-"] {
+  scroll-margin-top: 6rem;
+}
