@@ -268,3 +268,9 @@
 .content [id^="lit-"] {
   scroll-margin-top: 6rem;
 }
+
+/* Blog posts: smaller gap between the date/author line and the text. Other
+   pages use the same theme class on an empty spacer; :not(:empty) skips it. */
+#content > .hx\:mb-16:not(:empty) {
+  margin-bottom: 2rem;
+}
