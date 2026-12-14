@@ -21,8 +21,8 @@ studiert. Er ist Lehrer an einem technischen Gymnasium und beschäftigt sich sei
 vielen Jahren in seiner Freizeit mit künstlicher Intelligenz, zuletzt vor allem
 mit den extremen Risiken, die mit der aktuellen Entwicklung einhergehen.
 
-Dieser Beitrag steht **nicht** unter der Lizenz CC BY-SA 4.0 dieser Website.
-Weiterverwendung und Veröffentlichung nur mit Genehmigung des Autors.
+Die Webversion dieses Beitrags steht unter der Lizenz [CC BY-SA
+4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
 {{< /callout >}}
 
 ## Einleitung
