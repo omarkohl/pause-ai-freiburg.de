@@ -29,7 +29,7 @@ Weiterverwendung und Veröffentlichung nur mit Genehmigung des Autors.
 
 > Keines der beiden Unternehmen handelt verantwortungsvoll. Sie rasen geradewegs
 > auf eine sich selbst verbessernde Superintelligenz zu und **setzen dabei unser
-> aller Leben aufs Spiel.**
+> aller Leben aufs Spiel.**[^orig-coxon]
 
 Mit diesen Worten – gemeint sind OpenAI und Anthropic – gab der KI-Forscher
 Jacob Coxon seine Kündigung bei Anthropic [auf X
@@ -47,7 +47,7 @@ X](https://x.com/EvanHub/status/2097497037956891126) wie folgt:
 > innerhalb des nächsten Jahrzehnts für größer als 10 Prozent. Ich glaube, dass
 > Anthropic sein Bestes gibt, aber wir haben noch keinen Plan, das
 > Alignment-Problem für Superintelligenz zu lösen, und sind auch nicht erkennbar
-> auf dem richtigen Weg dorthin.
+> auf dem richtigen Weg dorthin.[^orig-hubinger]
 
 Wenige Tage später, am 12. September, veröffentlichte Anthropic-CEO Dario Amodei
 den Essay [„We Must Pace the
@@ -483,7 +483,7 @@ Mit den Worten von Stuart Russell ([[51](#lit-51)]):
 > im Falle eines Fehlschlags zum Aussterben der Menschheit führen könnte? Ich
 > würde argumentieren, dass diese Wahrscheinlichkeit sehr viel geringer sein
 > muss als 1 zu 10 Millionen, vielleicht 1 zu einer Milliarde oder 1 zu 10
-> Milliarden.
+> Milliarden.[^orig-russell-vortrag]
 
 Die Unternehmen selbst sagen, ihre Technologie könne einen Umbruch auslösen, der
 größer ist als die industrielle Revolution. Viele anerkannte Experten halten
@@ -506,7 +506,7 @@ die Menschheit irgendwann die Kontrolle verlieren könnte ([[61](#lit-61)]):
 > Es scheint wahrscheinlich, dass es, sobald die Methode des maschinellen
 > Denkens einmal in Gang gekommen wäre, nicht lange dauern würde, unsere
 > schwachen Kräfte zu übertreffen. […] Irgendwann müssten wir deshalb damit
-> rechnen, dass die Maschinen die Kontrolle übernehmen.
+> rechnen, dass die Maschinen die Kontrolle übernehmen.[^orig-turing]
 
 Ähnlich äußerte sich sein Kollege I. J. Good, der damals auch schon auf das
 Problem einer Intelligenzexplosion und des Kontrollverlusts hinwies.
@@ -530,14 +530,14 @@ KI-Forschungsgemeinschaft gewachsen zu sein. Stuart Russell fasst dies in seinem
 > übermenschliche KI vielleicht nichts Gutes sein könnte – doch diese Leute
 > waren überwiegend Außenseiter und keine KI-Forscher des Mainstreams. Bis 2013
 > war ich überzeugt, dass das Thema nicht nur in den Mainstream gehörte, sondern
-> möglicherweise die wichtigste Frage war, vor der die Menschheit steht.
+> möglicherweise die wichtigste Frage war, vor der die Menschheit steht.[^orig-russell-2013]
 
 Im selben Buch schreibt er:
 
 > Zusammenfassend scheint der Marsch in Richtung übermenschlicher Intelligenz
 > unaufhaltsam zu sein, doch der Erfolg könnte das Verderben der Menschheit
 > sein. Es ist jedoch nicht alles verloren. Wir müssen verstehen, wo wir uns
-> geirrt haben, und das dann korrigieren.
+> geirrt haben, und das dann korrigieren.[^orig-russell-fazit]
 
 Die Risiken waren also schon früh bekannt, im Bewusstsein vieler Forscher aber
 vermutlich nicht so präsent, weil man sich noch viele Jahrzehnte oder mehr von
@@ -555,7 +555,7 @@ in einem Interview ([[29](#lit-29)] ab Min. 32) so:
 > übernehmen wird. Man will nur, dass sie ein wenig mehr von dem kann, was
 > Menschen können. Es ist ja nicht so, dass ich wissentlich etwas getan hätte
 > mit dem Gedanken: „Das könnte uns alle auslöschen, aber ich mache es
-> trotzdem.“
+> trotzdem.“[^orig-hinton-schuld]
 
 Außerdem war es für viele psychologisch vermutlich schwierig zuzugeben, dass das
 eigene Lebenswerk für die gesamte Menschheit enorm gefährlich werden könnte.
@@ -569,13 +569,13 @@ akzeptieren, dass KI sehr gefährlich sein kann ([[16](#lit-16)]):
 > schwer, die Vorstellung zu akzeptieren, dass das, woran man jahrzehntelang
 > gearbeitet hat, tatsächlich sehr gefährlich für die Menschheit sein könnte […]
 > Ich glaube, dass ich nicht allzu viel darüber nachdenken wollte, und das gilt
-> wahrscheinlich auch für andere.
+> wahrscheinlich auch für andere.[^orig-bengio-ego]
 
 Heute denkt Hinton anders. So sagte er 2025 in einem Interview ([[29](#lit-29)],
 ab Min. 8):
 
 > Ich sage oft, dass es eine Wahrscheinlichkeit von 10 bis 20 Prozent gibt, dass
-> sie uns auslöschen.
+> sie uns auslöschen.[^orig-hinton-prozent]
 
 Hinton hatte 2023 Google verlassen, um offener über die Risiken
 fortgeschrittener KI sprechen zu können.
@@ -587,7 +587,7 @@ Auch Yoshua Bengio teilt diese Sorgen, wie etwa in einem [Vortrag von
 > wahrscheinlich uns in vielerlei Hinsicht überlegen –, dass sie großen Schaden
 > anrichten und sogar zum Aussterben der Menschheit führen können. Das könnte
 > geschehen, wenn sie das Ziel verfolgen, sich selbst zu erhalten –
-> möglicherweise als Teilziel eines anderen übergeordneten Ziels …
+> möglicherweise als Teilziel eines anderen übergeordneten Ziels …[^orig-bengio-vortrag]
 
 Warnungen aus einer etwas anderen Richtung kamen schon früh aus dem Umfeld des
 Machine Intelligence Research Institute (MIRI). Dessen Gründer Eliezer Yudkowsky
@@ -623,7 +623,7 @@ schreibt etwa das britische
 >
 > Im schlimmsten Fall könnte dieses unbeabsichtigte Verhalten zu einem
 > katastrophalen, unumkehrbaren Kontrollverlust über fortgeschrittene KI-Systeme
-> führen.
+> führen.[^orig-aisi]
 
 Auch das Center for AI Safety (CAIS) beschreibt in der Arbeit [An Overview of
 Catastrophic AI Risks](https://arxiv.org/pdf/2306.12001) von 2023 katastrophale
@@ -633,7 +633,7 @@ Im selben Jahr hat das CAIS außerdem folgendes Statement veröffentlicht:
 
 > Das Risiko eines Aussterbens durch KI zu mindern, sollte neben anderen Risiken
 > gesellschaftlichen Ausmaßes wie Pandemien und Atomkrieg eine globale Priorität
-> sein.
+> sein.[^orig-cais]
 
 Unterschrieben wurde es von vielen führenden Köpfen der KI-Branche und der
 Forschung.
@@ -643,7 +643,7 @@ im [AI Safety
 Atlas](https://ai-safety-atlas.com/chapters/v1/strategies/asi-safety-strategies/):
 
 > Eine fehlausgerichtete Superintelligenz könnte zu katastrophalen oder sogar
-> existenziellen Folgen führen.
+> existenziellen Folgen führen.[^orig-cesia]
 
 Ähnlich äußert sich Apollo Research im Artikel [The Loss of Control
 Playbook](https://lossofcontrol.ai/).
@@ -660,7 +660,7 @@ Musk selbst sagte 2014 bei einer Veranstaltung am MIT ([[24](#lit-24)]):
 > es wahrscheinlich [künstliche Intelligenz]. Ich neige zunehmend zu der
 > Ansicht, dass es eine gewisse regulatorische Aufsicht geben sollte, vielleicht
 > auf nationaler und internationaler Ebene, nur um sicherzustellen, dass wir
-> nichts sehr Törichtes tun.
+> nichts sehr Törichtes tun.[^orig-musk]
 
 Wie ein New-York-Times-Artikel anschaulich beschreibt ([[40](#lit-40)]), war ein
 wichtiger Grund dafür, dass Musk OpenAI mitgründete, dass er zu wenig Vertrauen
@@ -679,7 +679,7 @@ würde ([[6](#lit-6)]).
 > Erstens, und das ist wirklich schwer zu bestreiten: Es wird mächtige Modelle
 > geben. Sie werden agentisch sein. Wir nähern uns ihnen an. Wenn ein solches
 > Modell Unheil anrichten und die Menschheit oder was auch immer zerstören
-> wollte, hätten wir im Grunde keine Möglichkeit, es aufzuhalten.
+> wollte, hätten wir im Grunde keine Möglichkeit, es aufzuhalten.[^orig-amodei]
 
 Eine schriftlich [dokumentierte
 Debatte](https://intelligence.org/wp-content/uploads/2014/01/10-27-2013-conversation-about-MIRI-strategy.pdf)
@@ -700,7 +700,7 @@ Auch Sam Altman, der CEO von OpenAI, schrieb 2015 in seinem Blog
 > meiner vier liebsten Erklärungen für das Fermi-Paradoxon ist, dass biologische
 > Intelligenz irgendwann immer maschinelle Intelligenz erschafft, die das
 > biologische Leben auslöscht und sich dann aus irgendeinem Grund unauffindbar
-> macht.
+> macht.[^orig-altman-smi]
 
 Er trat damals auch schon für die Regulierung von ASI ein:
 
@@ -709,7 +709,7 @@ Er trat damals auch schon für die Regulierung von ASI ein:
 > oft überreguliert wird, halte ich ein gewisses Maß an Regulierung für etwas
 > Gutes, und ich würde ungern in einer Welt ganz ohne Regulierung leben. Und ich
 > halte sie definitiv für eine gute Sache, wenn das Überleben der Menschheit auf
-> dem Spiel steht.
+> dem Spiel steht.[^orig-altman-regulierung]
 
 Es ist übrigens auch sehr aufschlussreich, sich die Interviews von Palisade
 Research mit Mitarbeitern der KI-Unternehmen anzuhören
@@ -1371,3 +1371,134 @@ Menschen verändert werden.
     durchdachtes Sicherheitsnetz entstehen. Experten im Gebiet der
     internationalen Regulierung anderer Gefährdungen (wie Kern- oder Biowaffen)
     sollten miteinbezogen werden.
+
+[^orig-coxon]: Original: <span lang="en">“Neither company is acting
+    responsibly. They are racing straight to self-improving superintelligence
+    and gambling with our lives.”</span> – Jacob Coxon, [Beitrag auf
+    X](https://x.com/hilbertspaess/status/2097476196791709843)
+
+[^orig-hubinger]: Original: <span lang="en">“Jacob is correct here—we really
+    do earnestly believe AI could kill all humans! I personally think it is
+    \>10% within the next decade. I believe Anthropic is trying its best, but we
+    do not yet have a plan to solve alignment for superintelligence and are not
+    clearly on track to.”</span> – Evan Hubinger, [Beitrag auf
+    X](https://x.com/EvanHub/status/2097497037956891126)
+
+[^orig-russell-vortrag]: Original: <span lang="en">“So if we want a 1 in 10
+    million chance for a nuclear power station, what do we want for a technology
+    that if it goes wrong could lead to human extinction? I would argue it’s got
+    to be a chance that’s much, much lower than 1 in 10 million, maybe 1 in a
+    billion, 1 in 10 billion.”</span> – Stuart Russell, [Vortrag „Coexisting
+    with AI“, ab 1:05:03](https://www.youtube.com/watch?v=K8R2AuxOCjw&t=3903)
+    [[51](#lit-51)]
+
+[^orig-turing]: Original: <span lang="en">“It seems probable that once the
+    machine thinking method had started, it would not take long to outstrip our
+    feeble powers. […] At some stage therefore we should have to expect the
+    machines to take control.”</span> – Alan Turing, [Intelligent Machinery, A
+    Heretical Theory](https://gwern.net/doc/ai/1951-turing.pdf) [[61](#lit-61)]
+
+[^orig-russell-2013]: Original: <span lang="en">“A few years later, Peter
+    Norvig and I began work on a new AI textbook, whose first edition appeared
+    in 1995. The book’s final section is titled ‘What If We Do Succeed?’ The
+    section points to the possibility of good and bad outcomes but reaches no
+    firm conclusions. By the time of the third edition in 2010, many people had
+    finally begun to consider the possibility that superhuman AI might not be a
+    good thing—but these people were mostly outsiders rather than mainstream AI
+    researchers. By 2013, I became convinced that the issue not only belonged in
+    the mainstream but was possibly the most important question facing
+    humanity.”</span> – Stuart Russell, *Human Compatible* [[52](#lit-52)]
+
+[^orig-russell-fazit]: Original: <span lang="en">“In summary, it seems that
+    the march towards superhuman intelligence is unstoppable, but success might
+    be the undoing of the human race. Not all is lost, however. We have to
+    understand where we went wrong and then fix it.”</span> – Stuart Russell,
+    *Human Compatible* [[52](#lit-52)]
+
+[^orig-hinton-schuld]: Original: <span lang="en">“I don’t feel particularly
+    guilty about developing AI, like, 40 years ago because at that time, we had
+    no idea that this stuff was gonna happen this fast. We thought we had plenty
+    of time to worry about things like that. When you can’t get the AI to do
+    much and you want to get it to do a little bit more, you don’t worry about
+    this stupid little thing is gonna take over from people. You just want it to
+    be able to do a little bit more of the things people can do. It’s not like I
+    knowingly did something thinking, ‘This might wipe us all out, but I’m gonna
+    do it anyway.’”</span> – Geoffrey Hinton, [The Diary Of A CEO, ab
+    32:22](https://www.youtube.com/watch?v=giT0ytynSqg&t=1942) [[29](#lit-29)]
+
+[^orig-bengio-ego]: Original: <span lang="en">“It’s very hard, in terms of
+    your ego and how you can feel good about what you do, to accept the idea
+    that what you’ve been working on for decades might be actually very
+    dangerous for humanity […] I think that I didn’t want to think too much
+    about it, and it’s probably the case for others.”</span> – Yoshua Bengio,
+    [Eye on AI, ab 16:31](https://www.youtube.com/watch?v=0RknkWgd6Ck&t=991)
+    [[16](#lit-16)]
+
+[^orig-hinton-prozent]: Original: <span lang="en">“I often say 10 to 20
+    percent chance they’ll wipe us out.”</span> – Geoffrey Hinton, [The Diary Of
+    A CEO, ab 8:34](https://www.youtube.com/watch?v=giT0ytynSqg&t=514)
+    [[29](#lit-29)]
+
+[^orig-bengio-vortrag]: Original: <span lang="en">“[T]he most severe danger
+    here would be AI systems that are sufficiently smart, probably smarter than
+    us in many ways, to cause a lot of harm and even human extinction. And that
+    could happen if they have a goal, maybe a subgoal of something else […], of
+    self-preservation.”</span> – Yoshua Bengio, [Vortrag von 2025, ab
+    6:00](https://www.youtube.com/watch?v=bzORaP6cAGI&t=360)
+
+[^orig-aisi]: Original: <span lang="en">“However, AI systems also have the
+    potential to pose novel risks that emerge from models themselves behaving in
+    unintended or unforeseen ways.</span>
+
+    <span lang="en">In a worst-case scenario, this unintended behaviour could
+    lead to catastrophic, irreversible loss of control over advanced AI
+    systems.”</span> – AI Security Institute, [Frontier AI Trends
+    Report](https://www.aisi.gov.uk/frontier-ai-trends-report) [[3](#lit-3)]
+
+[^orig-cais]: Original: <span lang="en">“Mitigating the risk of extinction
+    from AI should be a global priority alongside other societal-scale risks
+    such as pandemics and nuclear war.”</span> – Center for AI Safety,
+    [Statement on AI Risk](https://aistatement.com/)
+
+[^orig-cesia]: Original: <span lang="en">“A misaligned superintelligence
+    could lead to catastrophic or even existential outcomes.”</span> – CeSIA,
+    [AI Safety
+    Atlas](https://ai-safety-atlas.com/chapters/v1/strategies/asi-safety-strategies/)
+
+[^orig-musk]: Original: <span lang="en">“If I were to guess at what our
+    biggest existential threat is, it’s probably [artificial intelligence]. I’m
+    increasingly inclined to think there should be some regulatory oversight,
+    maybe at the national and international level just to make sure that we
+    don’t do something very foolish.”</span> – Elon Musk, [zitiert von CBS
+    News](https://www.cbsnews.com/news/elon-musk-artificial-intelligence-is-like-summoning-the-demon/)
+    [[24](#lit-24)]
+
+[^orig-amodei]: Original: <span lang="en">“When I think of why am I scared,
+    there’s a few things I think of – One is, the thing that’s really hard to
+    argue with is: There will be powerful models. They will be agentic. We’re
+    getting towards them. If such a model wanted to wreak havoc and destroy
+    humanity or whatever, we have basically no ability to stop it.”</span> –
+    Dario Amodei, [Interview mit Dwarkesh
+    Patel](https://www.youtube.com/watch?v=Nlkk3glap_U) [[7](#lit-7)]
+
+[^orig-altman-smi]: Original: <span lang="en">“Evolution will continue forward,
+    and if humans are no longer the most-fit species, we may go away. In some
+    sense, this is the system working as designed. But as a human programmed to
+    survive and reproduce, I feel we should fight it.</span>
+
+    <span lang="en">How can we survive the development of SMI? It may not be
+    possible. One of my top 4 favorite explanations for the Fermi paradox is
+    that biological intelligence always eventually creates machine intelligence,
+    which wipes out biological life and then for some reason decides to makes
+    itself undetectable.”</span> – Sam Altman, [Machine intelligence, part
+    1](https://blog.samaltman.com/machine-intelligence-part-1) [[5](#lit-5)]
+
+[^orig-altman-regulierung]: Original: <span lang="en">“The US government, and
+    all other governments, should regulate the development of SMI. […]</span>
+
+    <span lang="en">Although my general belief is that technology is often
+    over-regulated, I think some regulation is a good thing, and I’d hate to
+    live in a world with no regulation at all. And I think it’s definitely a
+    good thing when the survival of humanity is in question.”</span> – Sam
+    Altman, [Machine intelligence, part
+    2](https://blog.samaltman.com/machine-intelligence-part-2)
