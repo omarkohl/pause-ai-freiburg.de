@@ -15,7 +15,7 @@ authorBox: |
   vielen Jahren in seiner Freizeit mit künstlicher Intelligenz, zuletzt vor allem
   mit den extremen Risiken, die mit der aktuellen Entwicklung einhergehen.
 
-  Die Webversion dieses Beitrags steht unter der Lizenz [CC BY-SA
+  Dieser Beitrag (Webversion und PDF) steht unter der Lizenz [CC BY-SA
   4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
 # Preview for feedback: reachable only by direct link. Remove these lines to
 # list the post on the site, in the feed and in search engines.
@@ -24,6 +24,8 @@ build:
 params:
   noindex: true
 ---
+
+[Artikel als PDF herunterladen](/files/ki-risiken-kein-marketing.pdf)
 
 ## Einleitung
 
