@@ -8,3 +8,9 @@
   ) -}}
 </div>
 {{- end -}}
+{{- /* Footnote popups, only on pages with footnotes. */ -}}
+{{- if in .Content "footnote-ref" -}}
+  {{- with resources.Get "js/footnotes.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+  {{- end -}}
+{{- end -}}

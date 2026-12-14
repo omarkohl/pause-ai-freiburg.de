@@ -29,7 +29,7 @@ hugo build --gc --minify   # production build into public/
 | `content/de/` | German content                                            |
 | `content/en/` | English content                                           |
 | `archetypes/` | Templates for `hugo new content`                          |
-| `assets/`     | CSS, fonts and web app manifest, processed by Hugo        |
+| `assets/`     | CSS, JS, fonts and web app manifest, processed by Hugo    |
 | `layouts/`    | Overrides and additions to the theme (events, shortcodes) |
 | `i18n/`       | Translations for strings used in `layouts/`               |
 | `static/`     | Files copied as-is (images, favicon, …)                   |

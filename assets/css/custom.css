@@ -275,3 +275,43 @@
 #content > .hx\:mb-16:not(:empty) {
   margin-bottom: 2rem;
 }
+
+/* Footnote popup (see assets/js/footnotes.js) */
+.footnote-popup {
+  position: fixed;
+  z-index: 30;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(32rem, calc(100vw - 1rem));
+  padding: 0.75rem 1rem;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1f2937;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.footnote-popup[hidden] {
+  display: none;
+}
+.footnote-popup > p {
+  margin: 0;
+  line-height: inherit;
+}
+.footnote-popup > p + p {
+  margin-top: 0.75rem;
+}
+.dark .footnote-popup {
+  border-color: #404040;
+  background: #1f1f1f;
+  color: #e5e7eb;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+}
+@media print {
+  .footnote-popup {
+    display: none;
+  }
+}
