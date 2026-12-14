@@ -1,10 +1,17 @@
-// Show a footnote in a popup when the mouse is over its number, or when the
-// number has keyboard focus. Clicks and touch still jump to the footnote, and
+// Show a footnote, or an entry of the bibliography (id="lit-1" etc.), in a popup
+// when the mouse is over its number, or when the number has keyboard focus. Clicks and touch still jump to the footnote, and
 // so does everything when JavaScript is disabled.
 (() => {
   const OPEN_DELAY = 100; // ms; no flicker when the mouse only passes by
   const CLOSE_DELAY = 250; // ms; time to move the mouse into the popup
   const GAP = 8; // px between number and popup, and to the window edge
+
+  const CITATION = 'a[href^="#lit-"]';
+  const LABELS = {
+    de: { note: "Anmerkung", citation: "Literatur" },
+    en: { note: "Note", citation: "Reference" },
+  };
+  const labels = LABELS[document.documentElement.lang.slice(0, 2)] ?? LABELS.en;
 
   const popup = document.createElement("div");
   popup.id = "footnote-popup";
@@ -17,14 +24,22 @@
   let timer;
 
   const fill = (ref) => {
-    const note = document.getElementById(
-      decodeURIComponent(ref.hash.slice(1)),
-    );
+    // The id of a bibliography entry is on an empty anchor in the list item.
+    const note = document
+      .getElementById(decodeURIComponent(ref.hash.slice(1)))
+      ?.closest("li");
     if (!note) return false;
+    const isCitation = ref.matches(CITATION);
+    const number = ref.textContent.trim();
+    const label = document.createElement("div");
+    label.className = "footnote-popup-label";
+    label.textContent = isCitation
+      ? `${labels.citation} [${number}]`
+      : `${labels.note} ${number}`;
     const copy = note.cloneNode(true);
     copy.querySelectorAll(".footnote-backref").forEach((el) => el.remove());
     copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-    popup.replaceChildren(...copy.childNodes);
+    popup.replaceChildren(label, ...copy.childNodes);
     popup.scrollTop = 0;
     return true;
   };
@@ -71,7 +86,7 @@
     timer = setTimeout(action, delay);
   };
 
-  document.querySelectorAll("a.footnote-ref").forEach((ref) => {
+  document.querySelectorAll(`a.footnote-ref, ${CITATION}`).forEach((ref) => {
     ref.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "touch") later(() => show(ref), OPEN_DELAY);
     });

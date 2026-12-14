@@ -1504,3 +1504,7 @@ Menschen verändert werden.
     good thing when the survival of humanity is in question.”</span> – Sam
     Altman, [Machine intelligence, part
     2](https://blog.samaltman.com/machine-intelligence-part-2)
+
+<!-- Hugo puts the footnotes at the end of the page, below this heading. -->
+
+## Anmerkungen

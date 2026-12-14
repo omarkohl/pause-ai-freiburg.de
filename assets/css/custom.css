@@ -276,7 +276,12 @@
   margin-bottom: 2rem;
 }
 
-/* Footnote popup (see assets/js/footnotes.js) */
+/* No extra line when the footnotes have their own heading. */
+.content h2 + .footnotes > hr {
+  display: none;
+}
+
+/* Popup for footnotes and bibliography entries (see assets/js/footnotes.js) */
 .footnote-popup {
   position: fixed;
   z-index: 30;
@@ -296,6 +301,15 @@
 }
 .footnote-popup[hidden] {
   display: none;
+}
+.footnote-popup-label {
+  margin-bottom: 0.25rem;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.dark .footnote-popup-label {
+  color: #a3a3a3;
 }
 .footnote-popup > p {
   margin: 0;
