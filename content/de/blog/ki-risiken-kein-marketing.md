@@ -5,6 +5,18 @@ summary: "Gastbeitrag von Dominic Maier: Warnen KI-Unternehmen nur aus Eigeninte
 translationKey: "ai-risks-not-marketing"
 authors:
   - name: Dominic Maier (Gastbeitrag)
+    link: "#autor"
+# Box at the end of the post (id "autor").
+authorBox: |
+  **Gastbeitrag von Dominic Maier**
+
+  Dominic Maier (geb. 1983) hat in Freiburg Physik, Mathematik und Informatik
+  studiert. Er ist Lehrer an einem technischen Gymnasium und beschäftigt sich seit
+  vielen Jahren in seiner Freizeit mit künstlicher Intelligenz, zuletzt vor allem
+  mit den extremen Risiken, die mit der aktuellen Entwicklung einhergehen.
+
+  Die Webversion dieses Beitrags steht unter der Lizenz [CC BY-SA
+  4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
 # Preview for feedback: reachable only by direct link. Remove these lines to
 # list the post on the site, in the feed and in search engines.
 build:
@@ -12,18 +24,6 @@ build:
 params:
   noindex: true
 ---
-
-{{< callout type="info" >}}
-**Gastbeitrag von Dominic Maier**
-
-Dominic Maier (geb. 1983) hat in Freiburg Physik, Mathematik und Informatik
-studiert. Er ist Lehrer an einem technischen Gymnasium und beschäftigt sich seit
-vielen Jahren in seiner Freizeit mit künstlicher Intelligenz, zuletzt vor allem
-mit den extremen Risiken, die mit der aktuellen Entwicklung einhergehen.
-
-Die Webversion dieses Beitrags steht unter der Lizenz [CC BY-SA
-4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
-{{< /callout >}}
 
 ## Einleitung
 

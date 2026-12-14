@@ -261,8 +261,9 @@
   }
 }
 
-/* Keep footnotes and references (id="lit-1" etc.) clear of the sticky navbar
-   when jumping to them. */
+/* Keep footnotes, references (id="lit-1" etc.) and the author box clear of the
+   sticky navbar when jumping to them. */
+.content #autor,
 .content [id^="fn:"],
 .content [id^="fnref"],
 .content [id^="lit-"] {

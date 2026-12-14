@@ -1,0 +1,10 @@
+{{- /* Blue box about the author at the end of a blog post: front matter "authorBox" (Markdown). Link to it with "#autor". */ -}}
+{{- with .Params.authorBox -}}
+<div id="autor">
+  {{- partial "shortcodes/callout.html" (dict
+    "content" ($.RenderString (dict "display" "block") .)
+    "icon" "information-circle"
+    "class" "hx:border-blue-200 hx:bg-blue-100 hx:text-blue-900 hx:dark:border-blue-200/30 hx:dark:bg-blue-900/30 hx:dark:text-blue-200"
+  ) -}}
+</div>
+{{- end -}}
