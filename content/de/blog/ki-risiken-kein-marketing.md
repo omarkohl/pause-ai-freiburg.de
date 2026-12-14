@@ -180,9 +180,6 @@ Denkt man diese – schlaglichtartig beschriebene – Entwicklung ein wenig weit
 stellt sich die Frage: Warum sollte es nicht plausibel sein, dass künstliche
 Superintelligenz machbar und sogar in greifbarer Nähe ist?
 
-Alle großen KI-Unternehmen streben in den nächsten Jahren sogenannte rekursiv
-selbstverbessernde KI (RSI) an.
-
 Die Expertenmeinungen gehen zwar auseinander, aber die große Expertenbefragung
 von [AI Impacts](https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf)
 zeigt Folgendes: Fragt man die Experten, wann KI in fast allen Bereichen
@@ -583,7 +580,7 @@ ab Min. 8):
 Hinton hatte 2023 Google verlassen, um offener über die Risiken
 fortgeschrittener KI sprechen zu können.
 
-Auch Yoshua Bengio teilt diese Sorgen, wie etwa in einem [Interview von
+Auch Yoshua Bengio teilt diese Sorgen, wie etwa in einem [Vortrag von
 2025](https://youtu.be/bzORaP6cAGI?si=7gEOcwZlhVUrzDvq&t=360):
 
 > Die größte Gefahr bestünde darin, dass KI-Systeme so intelligent sind –
@@ -1097,9 +1094,9 @@ Menschen verändert werden.
     AI Researchers Confronting AI Catastrophic
     Risks](https://yoshuabengio.org/en/blog/personal-and-psychological-dimensions-ai-researchers-confronting-ai-catastrophic-risks).
     12. August 2023.
-16. <a id="lit-16"></a>Yoshua Bengio: [Yoshua Bengio: Why We Need to Rethink the
-    Risks of Artificial
-    Intelligence](https://www.youtube.com/watch?v=0RknkWgd6Ck). 6. März 2024.
+16. <a id="lit-16"></a>Yoshua Bengio: [Yoshua Bengio on Dissecting The
+    Extinction Threat of AI](https://www.youtube.com/watch?v=0RknkWgd6Ck). Eye
+    on AI, 6. Juli 2023, ab ca. 16:31.
 17. <a id="lit-17"></a>Yoshua Bengio, Stephen Clare, Carina Prunkl u. a.:
     [International AI Safety Report 2026](https://arxiv.org/abs/2602.21012).
     arXiv:2602.21012, 2026.
@@ -1117,7 +1114,8 @@ Menschen verändert werden.
     978-3-518-58612-9.
 22. <a id="lit-22"></a>Business Insider: [A DeepMind researcher resigned over
     its AI military deal: “I couldn’t stay at Google in good
-    conscience”](https://dnyuz.com/?p=220946). 15. Juli 2026.
+    conscience”](https://www.businessinsider.com/google-deepmind-ai-researcher-resign-military-contract-pentagon-2026-7).
+    15. Juli 2026.
 23. <a id="lit-23"></a>Davide Castelvecchi: [OpenAI claims huge maths
     breakthrough on a famed ‘Millennium
     Problem’](https://www.nature.com/articles/d41586-026-02842-5). Nature,
@@ -1203,7 +1201,7 @@ Menschen verändert werden.
     Superintelligence](https://arxiv.org/abs/2605.01297). arXiv:2605.01297,
     2026.
 51. <a id="lit-51"></a>Stuart Russell: [Coexisting with AI: Can We Get It
-    Right?](https://www.youtube.com/watch?v=sitHS6UDMJc). Vortrag, September
+    Right?](https://www.youtube.com/watch?v=K8R2AuxOCjw). Vortrag, September
     2025, ab ca. 1:05:03.
 52. <a id="lit-52"></a>Stuart Russell: *Human Compatible: Artificial
     Intelligence and the Problem of Control*. Viking, 2019, ISBN
