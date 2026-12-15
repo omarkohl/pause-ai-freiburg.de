@@ -4,7 +4,8 @@ the browser has one, else copies the link and shows "Link copied". Stays
 hidden without JavaScript or if neither works. Use at most once per page.
 */ -}}
 <span class="share">
-  <button type="button" class="share-button hx:font-semibold" data-url="{{ .Permalink }}" data-title="{{ .Title }}" hidden>🔗 {{ i18n "share" }}</button>
+  <button type="button" class="share-button action-button" data-url="{{ .Permalink }}" data-title="{{ .Title }}" hidden>
+    {{- partial "utils/icon.html" (dict "name" "share") }}{{ i18n "share" }}</button>
   <span class="share-status" role="status" aria-live="polite"></span>
 </span>
 <script>

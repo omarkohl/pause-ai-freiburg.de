@@ -3,13 +3,15 @@ Drop-down menu of calendar links. Works without JavaScript.
 
 Parameters (dict):
   label: text of the menu button
+  icon:  optional name of an icon before the label (see utils/icon.html)
   class: CSS classes of the menu button
   items: slice of dicts with "name", "url" and optional "external" (opens in
          a new tab)
   note:  optional HTML below the links
 */ -}}
 <details class="calendar-menu">
-  <summary class="{{ .class }}">{{ .label }}</summary>
+  <summary class="{{ .class }}">
+    {{- with .icon }}{{ partial "utils/icon.html" (dict "name" .) }}{{ end }}{{ .label }}</summary>
   <ul>
     {{- range .items }}
     <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>

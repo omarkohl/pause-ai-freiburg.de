@@ -10,8 +10,9 @@ Google Calendar, Apple Calendar and Outlook to the section's index.ics feed.
 {{- $outlook := replace (querify "url" $https "name" $name) "+" "%20" -}}
 <div class="event-actions">
 {{ partial "calendar_menu.html" (dict
-  "label" (printf "📅 %s" (i18n "subscribe_calendar"))
-  "class" "calendar-menu-link"
+  "label" (i18n "subscribe_calendar")
+  "icon" "calendar"
+  "class" "action-button"
   "items" (slice
     (dict "name" "Google Calendar" "url" (printf "https://calendar.google.com/calendar/render?cid=%s" ($webcal | urlquery)) "external" true)
     (dict "name" (i18n "calendar_apple") "url" ($webcal | safeURL))

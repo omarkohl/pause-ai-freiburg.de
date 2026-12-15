@@ -10,7 +10,7 @@
           <p class="hx:text-gray-500 hx:dark:text-gray-400">{{ partial "event_meta.html" . }}</p>
           <div class="event-actions">
           {{- if (time.AsTime (.Params.eventEnd | default .Params.eventDate)).After now }}
-            {{ partial "add_to_calendar.html" (dict "page" . "class" "calendar-menu-link") }}
+            {{ partial "add_to_calendar.html" (dict "page" . "class" "action-button") }}
           {{- end }}
             {{ partial "share_button.html" . }}
             {{ partial "event_links.html" . }}

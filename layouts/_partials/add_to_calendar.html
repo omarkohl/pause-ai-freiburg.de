@@ -29,7 +29,8 @@ Parameters (dict):
 {{- $google = replace $google "+" "%20" -}}
 {{- $outlook = replace $outlook "+" "%20" -}}
 {{- partial "calendar_menu.html" (dict
-  "label" (printf "📅 %s" (i18n "add_to_calendar"))
+  "label" (i18n "add_to_calendar")
+  "icon" "calendar"
   "class" $.class
   "items" (slice
     (dict "name" "Google Calendar" "url" (printf "https://calendar.google.com/calendar/render?%s" $google) "external" true)

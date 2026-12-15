@@ -21,6 +21,6 @@ sites show their host name, or "name" if given.
   {{- $host := strings.TrimPrefix "www." (urls.Parse .url).Hostname }}
   {{- $site := index $known $host | default dict }}
   {{- $name := .name | default $site.name | default $host }}
-  <a class="event-link" href="{{ .url }}" target="_blank" rel="noopener">
+  <a class="action-button" href="{{ .url }}" target="_blank" rel="noopener">
     {{- ($site.icon | default $linkIcon) | safeHTML }}{{ $name }}</a>
 {{- end }}

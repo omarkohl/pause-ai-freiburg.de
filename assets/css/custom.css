@@ -174,27 +174,51 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 0.5rem 1.5rem;
+  gap: 0.5rem;
   margin-top: 1.25em;
 }
-/* Same look as a link in .content */
-.share-button {
-  color: var(--hx-color-primary-600);
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
-  cursor: pointer;
-}
-/* Links to the event on other sites (see event_links.html) */
-.event-link {
+/* Small, quiet buttons for the actions of a page: "Add to calendar",
+   "Share", links to other sites. ".content" beats the link style of .content. */
+.action-button,
+.content .action-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
+  gap: 0.4em;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
-.event-link svg {
+.action-button:hover {
+  border-color: #9ca3af;
+  background: rgb(0 0 0 / 0.04);
+}
+.dark .action-button {
+  border-color: #404040;
+}
+.dark .action-button:hover {
+  border-color: #737373;
+  background: rgb(255 255 255 / 0.06);
+}
+.action-button[hidden] {
+  display: none;
+}
+.action-button svg,
+.featured-event-button svg {
   width: 1.1em;
   height: 1.1em;
   flex-shrink: 0;
+}
+.featured-event-button svg {
+  display: inline-block;
+  margin-right: 0.4em;
+  vertical-align: -0.15em;
 }
 .share-status:not(:empty) {
   margin-left: 0.5rem;
@@ -245,13 +269,6 @@
 }
 .dark .calendar-menu li a:hover {
   background: rgb(255 255 255 / 0.08);
-}
-/* Menu button on the event page: same look as a link in .content */
-.calendar-menu-link {
-  font-weight: 600;
-  color: var(--hx-color-primary-600);
-  text-decoration-line: underline;
-  text-decoration-thickness: from-font;
 }
 .calendar-menu-note {
   max-width: 28rem;
