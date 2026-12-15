@@ -228,8 +228,12 @@
   color: #6b7280;
 }
 
-/* Drop-down menu of calendar links (see calendar_menu.html). It opens below
-   its button and pushes the content down, so it needs no JavaScript. */
+/* Drop-down menu of calendar links (see calendar_menu.html). The panel floats
+   below its button, so it moves neither the other buttons nor the content.
+   z-index: above card tags (10), below the sticky navbar (20). */
+.calendar-menu {
+  position: relative;
+}
 .calendar-menu summary {
   cursor: pointer;
   list-style: none;
@@ -243,17 +247,30 @@
 .calendar-menu[open] summary::after {
   content: " ▴";
 }
-.calendar-menu ul {
-  margin: 0.5rem 0 0;
+.calendar-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 15;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(28rem, calc(100vw - 1rem));
   padding: 0.25rem 0;
-  list-style: none;
   border: 1px solid #e5e7eb;
   border-radius: 0.5rem;
   background: #fff;
+  color: #1f2937;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
 }
-.dark .calendar-menu ul {
+.dark .calendar-menu-panel {
   border-color: #404040;
   background: #171717;
+  color: #e5e5e5;
+}
+.calendar-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .calendar-menu li {
   margin: 0;
@@ -270,11 +287,18 @@
 .dark .calendar-menu li a:hover {
   background: rgb(255 255 255 / 0.08);
 }
-.calendar-menu-note {
-  max-width: 28rem;
+/* ".calendar-menu" beats the paragraph margin of .content */
+.calendar-menu .calendar-menu-note {
+  margin: 0.25rem 0 0;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid #e5e7eb;
   font-size: 0.875rem;
   line-height: 1.5;
   color: #6b7280;
+}
+.dark .calendar-menu-note {
+  border-color: #404040;
+  color: #a3a3a3;
 }
 .calendar-menu-note code {
   word-break: break-all;

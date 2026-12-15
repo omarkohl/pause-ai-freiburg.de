@@ -1,5 +1,6 @@
 {{- /*
-Drop-down menu of calendar links. Works without JavaScript.
+Drop-down menu of calendar links. Works without JavaScript;
+assets/js/calendar-menu.js closes it on a click outside.
 
 Parameters (dict):
   label: text of the menu button
@@ -12,12 +13,17 @@ Parameters (dict):
 <details class="calendar-menu">
   <summary class="{{ .class }}">
     {{- with .icon }}{{ partial "utils/icon.html" (dict "name" .) }}{{ end }}{{ .label }}</summary>
-  <ul>
-    {{- range .items }}
-    <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>
+  <div class="calendar-menu-panel">
+    <ul>
+      {{- range .items }}
+      <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>
+      {{- end }}
+    </ul>
+    {{- with .note }}
+    <p class="calendar-menu-note">{{ . }}</p>
     {{- end }}
-  </ul>
-  {{- with .note }}
-  <p class="calendar-menu-note">{{ . }}</p>
+  </div>
+  {{- with resources.Get "js/calendar-menu.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
   {{- end }}
 </details>
