@@ -83,6 +83,20 @@ callToAction: "Every person counts. Join us!"
 
 If there are several such events, the next one is shown.
 
+### Link to Meetup, Luma or other sites
+
+If the event is also on another site, add links. They show on the event page,
+next to "Share". Meetup and Luma links get their name (Meetup also its logo),
+other links show the site's address:
+
+```yaml
+links:
+  - url: "https://www.meetup.com/..."
+  - url: "https://luma.com/..."
+  - url: "https://example.org/..."
+    name: "Example" # optional: text of the link
+```
+
 ### Use your own preview image
 
 The website makes a preview image for links in social media and messengers. To

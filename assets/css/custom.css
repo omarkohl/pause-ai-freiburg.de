@@ -169,7 +169,7 @@
   border: 2px solid var(--pauseai-orange);
 }
 
-/* Event page actions: "Add to calendar" and "Share" (see share_button.html) */
+/* Event page actions: "Add to calendar", "Share" and links to other sites */
 .event-actions {
   display: flex;
   flex-wrap: wrap;
@@ -183,6 +183,18 @@
   text-decoration-line: underline;
   text-decoration-thickness: from-font;
   cursor: pointer;
+}
+/* Links to the event on other sites (see event_links.html) */
+.event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-weight: 600;
+}
+.event-link svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
 }
 .share-status:not(:empty) {
   margin-left: 0.5rem;

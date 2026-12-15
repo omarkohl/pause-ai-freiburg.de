@@ -88,6 +88,20 @@ callToAction: "Jede Person zählt – komm vorbei!"
 
 Gibt es mehrere solche Termine, wird der nächste angezeigt.
 
+### Auf Meetup, Luma oder andere Seiten verlinken
+
+Steht der Termin auch auf einer anderen Seite, füge Links hinzu. Sie erscheinen
+auf der Terminseite neben „Teilen“. Links zu Meetup und Luma bekommen deren
+Namen (Meetup auch das Logo), andere Links zeigen die Adresse der Seite:
+
+```yaml
+links:
+  - url: "https://www.meetup.com/..."
+  - url: "https://luma.com/..."
+  - url: "https://example.org/..."
+    name: "Beispiel" # optional: Text des Links
+```
+
 ### Ein eigenes Vorschaubild verwenden
 
 Für Links in sozialen Medien und Messengern erstellt die Website selbst ein

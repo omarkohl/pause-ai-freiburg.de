@@ -13,6 +13,7 @@
             {{ partial "add_to_calendar.html" (dict "page" . "class" "calendar-menu-link") }}
           {{- end }}
             {{ partial "share_button.html" . }}
+            {{ partial "event_links.html" . }}
           </div>
           {{ .Content }}
         </div>
