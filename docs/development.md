@@ -33,6 +33,7 @@ hugo build --gc --minify   # production build into public/
 | `layouts/`    | Overrides and additions to the theme (events, shortcodes) |
 | `i18n/`       | Translations for strings used in `layouts/`               |
 | `static/`     | Files copied as-is (images, favicon, …)                   |
+| `latex/`      | LaTeX source of PDF articles in `static/files/`           |
 
 ## Details of the local group
 
@@ -70,6 +71,25 @@ people add one at a time ("Add to calendar") are copies and do not update.
 
 **Upcoming and past** events are split at build time. CI therefore rebuilds the
 site daily.
+
+## PDF articles
+
+Some blog posts also exist as a PDF. Each PDF has its LaTeX source in
+`latex/<name>/` (`<name>.tex`, `references.bib`). The built PDF goes to
+`static/files/<name>.pdf`, and the post links to it.
+
+Requirements: a TeX distribution with `latexmk`, `pdflatex` and `biber` (for
+example TeX Live).
+
+```sh
+mise run pdf   # build all PDFs and copy them to static/files/
+```
+
+To build one article only, run `latexmk` in its folder. The output goes to
+`build/` (ignored by Git).
+
+The web version (`content/`) and the PDF are separate texts. If you change one,
+change the other too, then run `mise run pdf` and commit the source and the PDF.
 
 ## Deployment
 

@@ -1,0 +1,4 @@
+# Build with: latexmk  (see README.md)
+@default_files = ('ki-risiken-kein-marketing.tex');
+$pdf_mode = 1;
+$out_dir = 'build';

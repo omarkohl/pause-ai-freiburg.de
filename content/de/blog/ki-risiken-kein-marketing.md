@@ -6,6 +6,8 @@ translationKey: "ai-risks-not-marketing"
 authors:
   - name: Dominic Maier (Gastbeitrag)
     link: "#autor"
+# PDF source: latex/ki-risiken-kein-marketing/ (see docs/development.md).
+# Keep both versions in sync.
 # Box at the end of the post (id "autor").
 authorBox: |
   **Gastbeitrag von Dominic Maier**

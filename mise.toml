@@ -1,3 +1,14 @@
 [tools]
 go = "1.27.1"
 hugo-extended = "0.167.0"
+
+[tasks.pdf]
+description = "Build the PDF versions of articles into static/files/"
+run = '''
+set -e
+for dir in latex/*/; do
+  name=$(basename "$dir")
+  (cd "$dir" && latexmk -interaction=nonstopmode -halt-on-error)
+  cp "$dir/build/$name.pdf" "static/files/$name.pdf"
+done
+'''
