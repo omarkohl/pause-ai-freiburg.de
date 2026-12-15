@@ -4,6 +4,8 @@ eventDate: 2026-11-08T14:00:00+01:00
 eventEnd: 2026-11-08T16:00:00+01:00
 location: "Raum 9 (Foyer), Schwabentorring 2, 79098 Freiburg"
 summary: "Einführung für Neue, lokale Aktionen und Austausch über aktuelle Entwicklungen."
+links:
+  - url: "https://www.meetup.com/pauseai-freiburg/events/316784763/"
 translationKey: "2026-11-08-monthly-meetup"
 ---
 
