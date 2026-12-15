@@ -1,6 +1,6 @@
 ---
 title: "Existenzielle Risiken durch KI sind keine Marketing-Tricks"
-date: 2026-12-13
+date: 2026-12-14
 summary: "Gastbeitrag von Dominic Maier: Warnen KI-Unternehmen nur aus Eigeninteresse vor dem Ende der Menschheit? Warum dieser Schluss ein Denkfehler ist und die Warnungen ernst zu nehmen sind."
 translationKey: "ai-risks-not-marketing"
 authors:
@@ -19,12 +19,6 @@ authorBox: |
 
   Dieser Beitrag (Webversion und PDF) steht unter der Lizenz [CC BY-SA
   4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de).
-# Preview for feedback: reachable only by direct link. Remove these lines to
-# list the post on the site, in the feed and in search engines.
-build:
-  list: never
-params:
-  noindex: true
 ---
 
 [Artikel als PDF herunterladen](/files/ki-risiken-kein-marketing.pdf)
