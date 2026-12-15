@@ -86,8 +86,8 @@ If there are several such events, the next one is shown.
 ### Link to Meetup, Luma or other sites
 
 If the event is also on another site, add links. They show on the event page,
-next to "Share". Meetup and Luma links get their name (Meetup also its logo),
-other links show the site's address:
+next to "Share". Meetup and Luma links get their name and logo, other links
+show the site's address:
 
 ```yaml
 links:

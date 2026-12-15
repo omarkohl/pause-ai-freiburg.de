@@ -92,7 +92,7 @@ Gibt es mehrere solche Termine, wird der nächste angezeigt.
 
 Steht der Termin auch auf einer anderen Seite, füge Links hinzu. Sie erscheinen
 auf der Terminseite neben „Teilen“. Links zu Meetup und Luma bekommen deren
-Namen (Meetup auch das Logo), andere Links zeigen die Adresse der Seite:
+Namen und Logo, andere Links zeigen die Adresse der Seite:
 
 ```yaml
 links:
