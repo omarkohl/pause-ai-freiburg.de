@@ -17,7 +17,7 @@
 - id: event_details
   translation: "Details"
 - id: featured_tag
-  translation: "Join us!"
+  translation: "We need you!"
 - id: add_to_calendar
   translation: "Add to calendar"
 - id: share
