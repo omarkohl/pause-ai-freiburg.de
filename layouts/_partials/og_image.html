@@ -1,0 +1,22 @@
+{{- /*
+og:image with its size, so that crawlers can show it before they download it.
+"path" is a page resource or a path below static/ (mounted to assets/).
+*/ -}}
+{{- $path := .path -}}
+{{- $img := .page.Resources.GetMatch $path -}}
+{{- if not $img -}}
+  {{- $img = resources.Get (strings.TrimPrefix "/" $path) -}}
+{{- end -}}
+{{- with $img }}
+<meta property="og:image" content="{{ .Permalink }}">
+  {{- with .Width }}
+<meta property="og:image:width" content="{{ . }}">
+<meta property="og:image:height" content="{{ $img.Height }}">
+  {{- end }}
+{{- else }}
+  {{- $url := $path -}}
+  {{- if hasPrefix $url "/" -}}
+    {{- $url = relURL (strings.TrimPrefix "/" $url) -}}
+  {{- end }}
+<meta property="og:image" content="{{ $url | absURL }}">
+{{- end }}
