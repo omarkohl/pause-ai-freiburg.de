@@ -23,17 +23,18 @@ hugo build --gc --minify   # production build into public/
 
 ## Project structure
 
-| Path          | Purpose                                                   |
-| ------------- | --------------------------------------------------------- |
-| `hugo.toml`   | Site config, details of the local group, languages, menus |
-| `content/de/` | German content                                            |
-| `content/en/` | English content                                           |
-| `archetypes/` | Templates for `hugo new content`                          |
-| `assets/`     | CSS, JS, fonts and web app manifest, processed by Hugo    |
-| `layouts/`    | Overrides and additions to the theme (events, shortcodes) |
-| `i18n/`       | Translations for strings used in `layouts/`               |
-| `static/`     | Files copied as-is (images, favicon, …)                   |
-| `latex/`      | LaTeX source of PDF articles in `static/files/`           |
+| Path            | Purpose                                                   |
+| --------------- | --------------------------------------------------------- |
+| `hugo.toml`     | Site config, details of the local group, languages, menus |
+| `content/de/`   | German content                                            |
+| `content/en/`   | English content                                           |
+| `archetypes/`   | Templates for `hugo new content`                          |
+| `assets/`       | CSS, JS, fonts and web app manifest, processed by Hugo    |
+| `layouts/`      | Overrides and additions to the theme (events, shortcodes) |
+| `i18n/`         | Translations for strings used in `layouts/`               |
+| `static/`       | Files copied as-is (images, favicon, …)                   |
+| `latex/`        | LaTeX source of PDF articles in `static/files/`           |
+| `share-images/` | HTML source of blog share images in `static/images/blog/` |
 
 ## Details of the local group
 
@@ -71,6 +72,18 @@ people add one at a time ("Add to calendar") are copies and do not update.
 
 **Upcoming and past** events are split at build time. CI therefore rebuilds the
 site daily.
+
+## Blog share images
+
+A blog post can have its own share preview (`images` in the front matter). Its
+HTML source is `share-images/<name>.html` (1200×675). Keep all text in the
+middle 675px: some apps crop the image to a square.
+
+Requirements: Chromium and the fonts Inter, Inter Display and Lobster Two.
+
+```sh
+mise run share-images   # render all to static/images/blog/<name>.png
+```
 
 ## PDF articles
 

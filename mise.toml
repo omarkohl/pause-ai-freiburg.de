@@ -12,3 +12,15 @@ for dir in latex/*/; do
   cp "$dir/build/$name.pdf" "static/files/$name.pdf"
 done
 '''
+
+[tasks.share-images]
+description = "Render the share preview images of blog posts into static/images/blog/"
+run = '''
+set -e
+browser=${CHROMIUM:-chromium}
+for src in share-images/*.html; do
+  name=$(basename "$src" .html)
+  "$browser" --headless --disable-gpu --hide-scrollbars --window-size=1200,675 \
+    --screenshot="$PWD/static/images/blog/$name.png" "file://$PWD/$src"
+done
+'''
