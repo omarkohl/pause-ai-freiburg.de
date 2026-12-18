@@ -24,6 +24,10 @@
   translation: "Teilen"
 - id: link_copied
   translation: "Link kopiert"
+- id: copy
+  translation: "Kopieren"
+- id: copied
+  translation: "Kopiert"
 - id: calendar_apple_other
   translation: "Apple Kalender / andere (.ics)"
 - id: subscribe_calendar

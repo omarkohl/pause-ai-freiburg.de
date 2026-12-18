@@ -1,6 +1,7 @@
 // Calendar menus (see layouts/_partials/calendar_menu.html). They work
 // without JavaScript; this closes them on a click outside or on Escape, and
-// moves a menu to the left if it would leave the screen on the right.
+// moves a menu to the left if it would leave the screen on the right. It also
+// shows the "Copy" buttons of the menus, if the browser can copy.
 (() => {
   // The script is on the page once per menu: set up the listeners only once.
   if (window.calendarMenuReady) return;
@@ -38,4 +39,24 @@
     },
     true,
   );
+
+  // The script is deferred, so the page is complete here.
+  if (navigator.clipboard) {
+    for (const button of document.querySelectorAll(".calendar-menu .copy-button[hidden]")) {
+      const label = button.querySelector("span");
+      const text = label.textContent;
+      let timer;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+        } catch {
+          return; // Clipboard access denied: do nothing.
+        }
+        label.textContent = button.dataset.copied;
+        clearTimeout(timer);
+        timer = setTimeout(() => (label.textContent = text), 2000);
+      });
+    }
+  }
 })();
