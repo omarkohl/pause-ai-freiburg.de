@@ -1,16 +1,7 @@
 {{- /*
-Returns a 1200x675 PNG share preview for an event page: date and time, title
-and location, centred on assets/images/event-share-background.png (made from
-share-images/events/background.html). All text stays in the middle 675px,
-because some apps crop the preview to a square.
+Returns the share preview of an event page (see share_image.html): date,
+title, time and location.
 */ -}}
-{{- $orange := "#ff9416" -}}
-{{- $white := "#ffffff" -}}
-{{- $grey := "#c9c9d1" -}}
-{{- $bold := resources.Get "fonts/NotoSans-Bold.ttf" -}}
-{{- $regular := resources.Get "fonts/NotoSans-Regular.ttf" -}}
-{{- $img := resources.Get "images/event-share-background.png" -}}
-
 {{- $start := time.AsTime .Params.eventDate -}}
 {{- $time := $start | time.Format ":time_short" -}}
 {{- with .Params.eventEnd -}}
@@ -20,34 +11,14 @@ because some apps crop the preview to a square.
   {{- end -}}
 {{- end -}}
 
-{{- /* Lines of text: size, font, colour, gap above. Hugo's line height is
-   about 1.36 times the font size. Lines stay below about 600px, so a square
-   crop keeps them. */ -}}
-{{- $lines := slice (dict "text" ($start | time.Format ":date_full" | upper) "size" 28 "font" $bold "color" $orange "gap" 0) -}}
-{{- $title := partial "wrap_text.html" (dict "text" .Title "chars" 16 "lines" 2) -}}
-{{- $lines = $lines | append (dict "text" $title "size" (cond (strings.Contains $title "\n") 64 76) "font" $bold "color" $white "gap" 14) -}}
-{{- $lines = $lines | append (dict "text" $time "size" 30 "font" $regular "color" $grey "gap" 18) -}}
+{{- $lines := slice
+  (dict "text" ($start | time.Format ":date_full" | upper) "style" "kicker")
+  (dict "text" (partial "wrap_text.html" (dict "text" .Title "chars" 16 "lines" 2)) "style" "title" "gap" 14)
+  (dict "text" $time "style" "body" "gap" 18)
+-}}
 {{- /* The full address is too long: use the short location, or the part before the first comma. */ -}}
 {{- with .Params.shortLocation | default (index (split (.Params.location | default "") ",") 0) | strings.TrimSpace -}}
-  {{- $lines = $lines | append (dict "text" (partial "wrap_text.html" (dict "text" . "chars" 36 "lines" 1)) "size" 30 "font" $regular "color" $grey "gap" 0) -}}
+  {{- $lines = $lines | append (dict "text" (partial "wrap_text.html" (dict "text" . "chars" 36)) "style" "body") -}}
 {{- end -}}
 
-{{- /* Centre the block between logo (ends at y=100) and URL (starts at y=610). */ -}}
-{{- $heights := slice -}}
-{{- $total := 0 -}}
-{{- range $lines -}}
-  {{- $h := add .gap (math.Round (mul (len (split .text "\n")) .size 1.36)) -}}
-  {{- $heights = $heights | append $h -}}
-  {{- $total = add $total $h -}}
-{{- end -}}
-{{- $y := sub 355 (div $total 2) -}}
-{{- $filters := slice -}}
-{{- range $i, $line := $lines -}}
-  {{- $filters = $filters | append (images.Text $line.text (dict
-    "font" $line.font "size" $line.size "color" $line.color
-    "x" 600 "alignx" "center" "y" (add $y $line.gap)
-  )) -}}
-  {{- $y = add $y (index $heights $i) -}}
-{{- end -}}
-
-{{- return images.Filter $filters $img -}}
+{{- return partial "share_image.html" $lines -}}

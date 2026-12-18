@@ -1,0 +1,46 @@
+{{- /*
+Returns a 1200x675 PNG share preview: lines of text, centred on
+assets/images/share-background.png (made from
+share-images/generated/background.html). Used by event_share_image.html and
+page_share_image.html.
+
+Parameter: slice of dicts with
+  text:  the text, with line breaks (see wrap_text.html)
+  style: "kicker" (orange, bold), "title" or "body" (grey)
+  gap:   space above the line, in pixels
+
+Text must stay below about 600px wide, so that a square crop keeps it.
+*/ -}}
+{{- $bold := resources.Get "fonts/NotoSans-Bold.ttf" -}}
+{{- $regular := resources.Get "fonts/NotoSans-Regular.ttf" -}}
+{{- $styles := dict
+  "kicker" (dict "font" $bold "size" 28 "color" "#ff9416" "linespacing" 2)
+  "title" (dict "font" $bold "size" 76 "color" "#ffffff" "linespacing" 4)
+  "body" (dict "font" $regular "size" 30 "color" "#c9c9d1" "linespacing" 8)
+-}}
+
+{{- /* Hugo's line height is about 1.36 times the font size, plus linespacing. */ -}}
+{{- $lines := slice -}}
+{{- $total := 0 -}}
+{{- range . -}}
+  {{- $style := index $styles .style -}}
+  {{- $count := len (split .text "\n") -}}
+  {{- /* A title of two lines is a bit smaller. */ -}}
+  {{- if and (eq .style "title") (gt $count 1) }}{{ $style = merge $style (dict "size" 64) }}{{ end -}}
+  {{- $height := add (.gap | default 0) (math.Round (add (mul $count $style.size 1.36) (mul (sub $count 1) $style.linespacing))) -}}
+  {{- $lines = $lines | append (merge $style (dict "text" .text "gap" (.gap | default 0) "height" $height)) -}}
+  {{- $total = add $total $height -}}
+{{- end -}}
+
+{{- /* Centre the block between logo (ends at y=100) and URL (starts at y=610). */ -}}
+{{- $y := sub 355 (div $total 2) -}}
+{{- $filters := slice -}}
+{{- range $lines -}}
+  {{- $filters = $filters | append (images.Text .text (dict
+    "font" .font "size" .size "color" .color "linespacing" .linespacing
+    "x" 600 "alignx" "center" "y" (add $y .gap)
+  )) -}}
+  {{- $y = add $y .height -}}
+{{- end -}}
+
+{{- return images.Filter $filters (resources.Get "images/share-background.png") -}}

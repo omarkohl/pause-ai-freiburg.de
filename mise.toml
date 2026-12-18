@@ -25,5 +25,5 @@ render() {
 for src in share-images/*.html; do
   render "$src" "static/images/blog/$(basename "$src" .html).png"
 done
-render share-images/events/background.html assets/images/event-share-background.png
+render share-images/generated/background.html assets/images/share-background.png
 '''

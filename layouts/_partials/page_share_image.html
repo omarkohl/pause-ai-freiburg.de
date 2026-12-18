@@ -1,0 +1,18 @@
+{{- /*
+Returns the generated share preview of a page that has no "images" in its
+front matter (see share_image.html): title and description, and for a page
+in a section the section name above (and the date for a blog post). Returns false for
+the home page, which keeps the site's share image (params.images).
+*/ -}}
+{{- if .IsHome }}{{ return false }}{{ end -}}
+{{- $lines := slice -}}
+{{- if and .IsPage .Parent (not .Parent.IsHome) -}}
+  {{- $kicker := .Parent.Title -}}
+  {{- if eq .Section "blog" }}{{ $kicker = printf "%s · %s" $kicker (.Date | time.Format ":date_long") }}{{ end -}}
+  {{- $lines = $lines | append (dict "text" ($kicker | upper) "style" "kicker") -}}
+{{- end -}}
+{{- $lines = $lines | append (dict "text" (partial "wrap_text.html" (dict "text" .Title "chars" 16 "lines" 2)) "style" "title" "gap" (cond (gt (len $lines) 0) 14 0)) -}}
+{{- with .Description -}}
+  {{- $lines = $lines | append (dict "text" (partial "wrap_text.html" (dict "text" . "chars" 38 "lines" 3)) "style" "body" "gap" 22) -}}
+{{- end -}}
+{{- return partial "share_image.html" $lines -}}
