@@ -14,13 +14,16 @@ done
 '''
 
 [tasks.share-images]
-description = "Render the share preview images of blog posts into static/images/blog/"
+description = "Render the share preview images of blog posts into static/images/blog/, and the background of event previews"
 run = '''
 set -e
 browser=${CHROMIUM:-chromium}
-for src in share-images/*.html; do
-  name=$(basename "$src" .html)
+render() {
   "$browser" --headless --disable-gpu --hide-scrollbars --window-size=1200,675 \
-    --screenshot="$PWD/static/images/blog/$name.png" "file://$PWD/$src"
+    --screenshot="$PWD/$2" "file://$PWD/$1"
+}
+for src in share-images/*.html; do
+  render "$src" "static/images/blog/$(basename "$src" .html).png"
 done
+render share-images/events/background.html assets/images/event-share-background.png
 '''

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Background of the generated event share previews (see layouts/_partials/event_share_image.html).
+     Hugo writes date, title and location into the empty middle. Build: mise run share-images -->
+<html lang="de"><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:675px;overflow:hidden}
+body{
+  font-family:"Inter Display","Inter",sans-serif;color:#fff;position:relative;
+  background:
+    radial-gradient(640px 400px at 50% 118%, rgba(255,148,22,.42), transparent 65%),
+    radial-gradient(520px 340px at 50% -20%, rgba(255,148,22,.16), transparent 65%),
+    #0d0d0f;
+}
+body::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:40px 40px;background-position:20px 17px;
+  mask-image:radial-gradient(600px 420px at 50% 50%,rgba(0,0,0,.9),rgba(0,0,0,.15));}
+/* Everything is centred: square thumbnails crop to the middle 675px. */
+.brand{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px}
+.logo{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.logo i{display:block;width:10px;height:26px;background:#ff9416}
+.name{font-family:Inter;font-weight:900;font-size:27px;letter-spacing:.01em;line-height:1}
+.name b{color:#ff9416;font-weight:900}
+.city{font-family:"Lobster Two";font-size:27px;line-height:1;margin-top:2px}
+.url{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:Inter;font-weight:500;font-size:22px;color:#c9c9d1;letter-spacing:.02em}
+</style></head><body>
+<div class="brand">
+  <div class="logo"><i></i><i></i></div>
+  <div><div class="name">PAUSE<b>AI</b></div><div class="city">Freiburg</div></div>
+</div>
+<div class="url">pause-ai-freiburg.de</div>
+</body></html>

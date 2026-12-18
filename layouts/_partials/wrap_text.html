@@ -1,0 +1,36 @@
+{{- /*
+Returns .text with line breaks, so that no line is longer than .chars
+characters, for text in generated images. Text beyond .lines lines (default
+1), and a word that is too long, is cut and ends with "…".
+*/ -}}
+{{- $max := .lines | default 1 -}}
+{{- $cut := sub $.chars 1 -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- $more := false -}}
+{{- range split (.text | replaceRE `\s+` " " | strings.TrimSpace) " " -}}
+  {{- $word := . -}}
+  {{- if gt (strings.RuneCount $word) $.chars }}{{ $word = printf "%s…" (substr $word 0 $cut) }}{{ end -}}
+  {{- if eq $line "" -}}
+    {{- $line = $word -}}
+  {{- else if le (add (strings.RuneCount $line) 1 (strings.RuneCount $word)) $.chars -}}
+    {{- $line = printf "%s %s" $line $word -}}
+  {{- else -}}
+    {{- $lines = $lines | append $line -}}
+    {{- $line = $word -}}
+  {{- end -}}
+{{- end -}}
+{{- with $line }}{{ $lines = $lines | append . }}{{ end -}}
+{{- if gt (len $lines) $max -}}
+  {{- /* Drop words from the end of the last line until "…" fits. */ -}}
+  {{- $words := split (strings.TrimRight "…" (index $lines (sub $max 1))) " " -}}
+  {{- range seq (len $words) -}}
+    {{- if and (gt (len $words) 1) (ge (strings.RuneCount (delimit $words " ")) $.chars) -}}
+      {{- $words = first (sub (len $words) 1) $words -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $last := delimit $words " " -}}
+  {{- if ge (strings.RuneCount $last) $.chars }}{{ $last = substr $last 0 $cut }}{{ end -}}
+  {{- $lines = (first (sub $max 1) $lines) | append (printf "%s…" $last) -}}
+{{- end -}}
+{{- return delimit $lines "\n" -}}
