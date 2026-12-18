@@ -14,7 +14,7 @@ done
 '''
 
 [tasks.share-images]
-description = "Render the share preview images of blog posts into static/images/blog/, and the background of event previews"
+description = "Render the share preview images of blog posts into static/images/blog/, and the background of generated previews"
 run = '''
 set -e
 browser=${CHROMIUM:-chromium}
@@ -23,6 +23,7 @@ render() {
     --screenshot="$PWD/$2" "file://$PWD/$1"
 }
 for src in share-images/*.html; do
+  [ -e "$src" ] || continue # no blog sources: the pattern stays unexpanded
   render "$src" "static/images/blog/$(basename "$src" .html).png"
 done
 render share-images/generated/background.html assets/images/share-background.png
