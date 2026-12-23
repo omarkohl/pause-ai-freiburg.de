@@ -1,0 +1,2 @@
+{{- /* Renders its content only if the group has a mailing list (params.local.mailinglist in hugo.toml). */ -}}
+{{- if site.Params.local.mailinglist }}{{ .Inner }}{{ end -}}

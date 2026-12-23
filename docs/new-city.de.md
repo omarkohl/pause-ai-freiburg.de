@@ -37,6 +37,10 @@ Speichere deine Änderungen in der Seitenleiste „Source Control“ mit
   - `whatsapp`: der Einladungslink deiner Gruppe. Der QR-Code entsteht
     automatisch. Wenn ihr keine Gruppe habt, schreib `""`. Die Website zeigt dann
     deine E-Mail-Adresse.
+  - `mailinglist`: die Adresse eurer Mailingliste, oder `""`, wenn ihr keine
+    habt. Die Mitmachen-Seite verlinkt dann `mailinglistSignup`, die Webseite
+    zum Anmelden. Die Datenschutzseite beschreibt dann die Liste. Sie nennt
+    Posteo als Anbieter. Ändere den Text, wenn ihr einen anderen nutzt.
   - `goatcounter`: Besucherstatistik. Erstelle ein kostenloses Konto bei
     [goatcounter.com](https://www.goatcounter.com) und trage dessen Code ein,
     oder schreib `""`, wenn du keine Statistik möchtest.

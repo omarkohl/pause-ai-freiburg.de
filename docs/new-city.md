@@ -35,6 +35,10 @@ which you can change and delete many files at once. Save your changes with
   - `whatsapp`: the invite link of your group. The QR code is made
     automatically. If you have no group, write `""`. The website then shows your
     email address.
+  - `mailinglist`: the address of your mailing list, or `""` if you have none.
+    The "Get involved" page then links to `mailinglistSignup`, the web page to
+    subscribe, and the privacy page then describes the list. It names Posteo as
+    the provider, so change that text if you use another one.
   - `goatcounter`: visitor statistics. Create a free account at
     [goatcounter.com](https://www.goatcounter.com) and enter its code, or write
     `""` for no statistics.

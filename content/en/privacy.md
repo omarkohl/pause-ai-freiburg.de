@@ -51,6 +51,25 @@ When you follow a link to another website, its privacy policy applies.
 When you send us an email, we use your data only to answer your request
 (Art. 6 (1) (f) GDPR).
 
+{{% if-mailinglist %}}
+## Mailing list
+
+We use our mailing list {{< param "local.mailinglist" >}} to send information
+about meetups, actions and news. When you subscribe, we process your email
+address and, if you give it, your name to send you these emails. You are added
+only after you confirm the subscription by email. The list of members is not
+public.
+
+Your subscription can show that you support our political aims. The legal
+basis is your explicit consent (Art. 6 (1) (a) and Art. 9 (2) (a) GDPR). You
+can withdraw it at any time with effect for the future by unsubscribing: use
+the link at the end of each email from the list or send us a message. We keep
+your data until you unsubscribe.
+
+The list is run by Posteo e.K. (Berlin). For details, see the
+[Posteo privacy policy](https://posteo.de/en/site/privacy_policy).
+{{% /if-mailinglist %}}
+
 ## Your rights
 
 You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure

@@ -9,6 +9,15 @@ wants to work for a safe development of AI is welcome.
 
 {{< contact-callout >}}
 
+{{% if-mailinglist %}}
+## Mailing list
+
+Get events and news by email: [subscribe to the mailing
+list]({{< param "local.mailinglistSignup" >}}) and reply
+to the confirmation email that you then receive. The
+[privacy page](/en/privacy/) says what data we keep.
+{{% /if-mailinglist %}}
+
 ## How you can help
 
 - **Come to a meetup.** You find our next [events](/en/events/) on this

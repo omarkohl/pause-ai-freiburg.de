@@ -9,6 +9,15 @@ willkommen, die sich für eine sichere Entwicklung von KI einsetzen wollen.
 
 {{< contact-callout >}}
 
+{{% if-mailinglist %}}
+## Mailingliste
+
+Du bekommst Termine und Neuigkeiten per E-Mail: [Melde dich für die
+Mailingliste an]({{< param "local.mailinglistSignup" >}}) und
+beantworte die Bestätigungs-E-Mail, die du dann bekommst. Was wir dabei
+speichern, steht in der [Datenschutzerklärung](/datenschutz/).
+{{% /if-mailinglist %}}
+
 ## So kannst du mitmachen
 
 - **Komm zu einem Treffen.** Unsere nächsten [Termine](/termine/) findest du hier

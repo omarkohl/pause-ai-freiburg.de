@@ -53,6 +53,26 @@ Datenschutzerklärung.
 Wenn du uns eine E-Mail schreibst, verwenden wir deine Angaben nur, um deine
 Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).
 
+{{% if-mailinglist %}}
+## Mailingliste
+
+Über unsere Mailingliste {{< param "local.mailinglist" >}} informieren wir
+über Treffen, Aktionen und Neuigkeiten. Wenn du dich anmeldest, verarbeiten
+wir deine E-Mail-Adresse und, falls du ihn angibst, deinen Namen, um dir diese
+E-Mails zu schicken. Du wirst erst eingetragen, nachdem du die Anmeldung per
+E-Mail bestätigt hast. Die Liste der Mitglieder ist nicht öffentlich.
+
+Die Anmeldung kann erkennen lassen, dass du unsere politischen Ziele
+unterstützt. Rechtsgrundlage ist deine ausdrückliche Einwilligung (Art. 6
+Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO). Du kannst sie jederzeit mit
+Wirkung für die Zukunft widerrufen, indem du dich abmeldest: über den Link am
+Ende jeder E-Mail der Liste oder mit einer Nachricht an uns. Wir speichern
+deine Daten, bis du dich abmeldest.
+
+Die Liste wird von Posteo e.K. (Berlin) betrieben. Details findest du in der
+[Datenschutzerklärung von Posteo](https://posteo.de/en/site/privacy_policy) (Englisch).
+{{% /if-mailinglist %}}
+
 ## Deine Rechte
 
 Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16),
