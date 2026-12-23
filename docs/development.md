@@ -69,6 +69,10 @@ events. Calendar apps reload them about every 12 hours and identify each event b
 its `translationKey`. If you change it after publishing, subscribed calendars
 delete the event and add it again, and personal reminders are lost. Events that
 people add one at a time ("Add to calendar") are copies and do not update.
+The menus download the files under a clearer name (`download` attribute); the
+URLs stay `index.ics`, so existing subscriptions keep working. A feed and the
+event's own file use the same UID. Calendar titles start with "PauseAI: " (see
+`layouts/_partials/event_calendar.html`).
 
 **Upcoming and past** events are split at build time. CI therefore rebuilds the
 site daily.

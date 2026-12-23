@@ -8,6 +8,7 @@ Parameters (dict):
 */ -}}
 {{- with .page.OutputFormats.Get "calendar" -}}
 {{- $ics := .RelPermalink -}}
+{{- $file := printf "%s-%s.ics" (urlize site.Title) $.page.Params.translationKey -}}
 {{- $e := partial "event_calendar.html" $.page -}}
 {{- /* querify encodes spaces as "+", which Outlook may show as is. A real "+"
   is encoded as "%2B", so the replace below is safe. */ -}}
@@ -34,7 +35,7 @@ Parameters (dict):
   "class" $.class
   "items" (slice
     (dict "name" "Google Calendar" "url" (printf "https://calendar.google.com/calendar/render?%s" $google) "external" true)
-    (dict "name" (i18n "calendar_apple_other") "url" $ics)
+    (dict "name" (i18n "calendar_apple_other") "url" $ics "download" $file)
     (dict "name" "Outlook.com" "url" (printf "https://outlook.live.com/calendar/0/action/compose?%s" $outlook) "external" true)
     (dict "name" "Microsoft 365" "url" (printf "https://outlook.office.com/calendar/0/action/compose?%s" $outlook) "external" true)
   )

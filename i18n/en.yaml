@@ -34,6 +34,8 @@
   translation: "Subscribe to calendar"
 - id: calendar_apple
   translation: "Apple Calendar"
+- id: calendar_download
+  translation: "Download .ics file (one-time import)"
 - id: subscribe_calendar_note
   translation: "New and changed events then show up in your calendar automatically. Other apps: subscribe to this address:"
 - id: contact_whatsapp_button

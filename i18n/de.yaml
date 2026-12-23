@@ -34,6 +34,8 @@
   translation: "Kalender abonnieren"
 - id: calendar_apple
   translation: "Apple Kalender"
+- id: calendar_download
+  translation: ".ics-Datei herunterladen (einmaliger Import)"
 - id: subscribe_calendar_note
   translation: "Neue und geänderte Termine erscheinen dann automatisch in deinem Kalender. Andere Apps: diese Adresse abonnieren:"
 - id: contact_whatsapp_button

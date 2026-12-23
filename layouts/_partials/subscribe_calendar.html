@@ -1,10 +1,13 @@
 {{- /*
 "Subscribe to calendar" menu for the events section: links that subscribe
-Google Calendar, Apple Calendar and Outlook to the section's index.ics feed.
+Google Calendar, Apple Calendar and Outlook to the section's index.ics feed, and
+a download of that file for apps that can only import.
 */ -}}
 {{- with .OutputFormats.Get "calendar" -}}
 {{- /* Hugo's calendar output format has webcal:// permalinks. */ -}}
 {{- $webcal := .Permalink -}}
+{{- $ics := .RelPermalink -}}
+{{- $file := printf "%s-%s.ics" (urlize site.Title) (urlize $.Title) -}}
 {{- $https := replaceRE `^webcal://` "https://" $webcal -}}
 {{- $name := printf "%s – %s" site.Title $.Title -}}
 {{- $outlook := replace (querify "url" $https "name" $name) "+" "%20" -}}
@@ -18,6 +21,7 @@ Google Calendar, Apple Calendar and Outlook to the section's index.ics feed.
     (dict "name" (i18n "calendar_apple") "url" ($webcal | safeURL))
     (dict "name" "Outlook.com" "url" (printf "https://outlook.live.com/calendar/0/addfromweb?%s" $outlook) "external" true)
     (dict "name" "Microsoft 365" "url" (printf "https://outlook.office.com/calendar/0/addfromweb?%s" $outlook) "external" true)
+    (dict "name" (i18n "calendar_download") "url" $ics "download" $file)
   )
   "note" (printf `%s<span class="copy-field"><code>%s</code><button type="button" class="copy-button" data-copy="%s" data-copied="%s" hidden>%s<span>%s</span></button></span>`
     (i18n "subscribe_calendar_note") $https $https (i18n "copied") (partial "utils/icon.html" (dict "name" "copy")) (i18n "copy") | safeHTML)

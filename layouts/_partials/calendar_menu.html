@@ -7,7 +7,7 @@ Parameters (dict):
   icon:  optional name of an icon before the label (see utils/icon.html)
   class: CSS classes of the menu button
   items: slice of dicts with "name", "url" and optional "external" (opens in
-         a new tab)
+         a new tab) and "download" (file name; downloads the link)
   note:  optional HTML below the links
 */ -}}
 <details class="calendar-menu">
@@ -16,7 +16,7 @@ Parameters (dict):
   <div class="calendar-menu-panel">
     <ul>
       {{- range .items }}
-      <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a></li>
+      <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}{{ with .download }} download="{{ . }}"{{ end }}>{{ .name }}</a></li>
       {{- end }}
     </ul>
     {{- with .note }}
