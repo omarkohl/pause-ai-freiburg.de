@@ -254,7 +254,7 @@
   z-index: 15;
   box-sizing: border-box;
   width: max-content;
-  max-width: min(28rem, calc(100vw - 1rem));
+  max-width: min(30rem, calc(100vw - 1rem));
   padding: 0.25rem 0;
   border: 1px solid #e5e7eb;
   border-radius: 0.5rem;
@@ -305,7 +305,7 @@
 }
 .copy-field {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0.5rem;
   margin-top: 0.25rem;
 }
@@ -313,8 +313,7 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.125rem 0.5rem;
+  padding: 0 0.375rem;
   border: 1px solid #d1d5db;
   border-radius: 0.375rem;
   color: #374151;
@@ -336,6 +335,13 @@
 .copy-button svg {
   width: 1em;
   height: 1em;
+}
+.copy-button svg + svg,
+.copy-button.copied svg {
+  display: none;
+}
+.copy-button.copied svg + svg {
+  display: block;
 }
 
 /* Mobile menu. Hextra's sidebar assumes its own 2rem sticky banner, but our

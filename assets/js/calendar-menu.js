@@ -54,8 +54,12 @@
           return; // Clipboard access denied: do nothing.
         }
         label.textContent = button.dataset.copied;
+        button.classList.add("copied"); // shows the check mark
         clearTimeout(timer);
-        timer = setTimeout(() => (label.textContent = text), 2000);
+        timer = setTimeout(() => {
+          label.textContent = text;
+          button.classList.remove("copied");
+        }, 2000);
       });
     }
   }
