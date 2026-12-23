@@ -1,6 +1,7 @@
 {{- /*
 Calendar data of an event page, for .ics files and "Add to calendar" links.
-Returns a dict: uid, title, start, end (UTC times; end is the start if the
+Returns a dict: uid, title (with a "PauseAI: " prefix, so the event is
+recognisable among other calendar entries), start, end (UTC times; end is the start if the
 event has no end), location, description (plain text), url.
 
 The UID comes from translationKey, so it stays the same when title, date or
@@ -16,7 +17,7 @@ file name change. Calendar apps use it to update or remove the event.
 {{- $description = $description | append .Permalink -}}
 {{- return dict
   "uid" (printf "%s@%s" $key (urls.Parse site.BaseURL).Host)
-  "title" .Title
+  "title" (printf "PauseAI: %s" .Title)
   "start" $start
   "end" $end
   "location" (.Params.location | default "")
