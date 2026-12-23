@@ -9,14 +9,21 @@ wants to work for a safe development of AI is welcome.
 
 {{< contact-callout >}}
 
-{{% if-mailinglist %}}
+{{% if-param "local.mailinglistSignup" "local.mailinglistSignupEmail" %}}
 ## Mailing list
 
-Get events and news by email: [subscribe to the mailing
-list]({{< param "local.mailinglistSignup" >}}) and reply
-to the confirmation email that you then receive. The
-[privacy page](/en/privacy/) says what data we keep.
-{{% /if-mailinglist %}}
+Get events and news by email. After you sign up, you receive a confirmation
+email that you have to reply to. The [privacy page](/en/privacy/) says what data
+we keep.
+
+{{% if-param "local.mailinglistSignup" %}}
+- [Sign up on the web page of the list]({{< optional-param "local.mailinglistSignup" >}})
+{{% /if-param %}}
+{{% if-param "local.mailinglistSignupEmail" %}}
+- Send an empty email to
+  [{{< optional-param "local.mailinglistSignupEmail" >}}](mailto:{{< optional-param "local.mailinglistSignupEmail" >}})
+{{% /if-param %}}
+{{% /if-param %}}
 
 ## How you can help
 

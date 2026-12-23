@@ -39,8 +39,10 @@ timeZone = "Europe/Berlin"
   whatsapp = "https://chat.whatsapp.com/GxmgVt6B35h1zEvRDpoUqr"
   # Mailing list address. Leave empty ("") for none.
   mailinglist = "pause-ai-freiburg@lists.posteo.de"
-  # Web page to subscribe to that list.
+  # Ways to subscribe, shown on the "Get involved" page. Leave one empty ("")
+  # to hide it: a web page, and an address that starts a subscription by email.
   mailinglistSignup = "https://lists.posteo.de/listinfo/pause-ai-freiburg"
+  mailinglistSignupEmail = "pause-ai-freiburg-subscribe@lists.posteo.de"
   # Visitor statistics: the "xyz" in xyz.goatcounter.com. Leave empty ("") for none.
   goatcounter = "pause-ai-freiburg"
 

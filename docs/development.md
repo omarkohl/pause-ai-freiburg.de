@@ -49,6 +49,7 @@ other local data into templates or general pages. Put them in `hugo.toml`
 | `{{< contact-button >}}`      | WhatsApp button, else email button    |
 | `{{< contact-callout >}}`     | WhatsApp link, QR code and email      |
 | `{{% if-mailinglist %}}…`     | Content only if `mailinglist` is set  |
+| `{{% if-param "…" %}}…`      | Content only if a parameter is set    |
 | `{{% if-statistics %}}…`      | Content only if `goatcounter` is set  |
 
 ## Content details

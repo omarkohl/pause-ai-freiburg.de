@@ -1,0 +1,4 @@
+{{- /* Renders its content only if at least one of the given site parameters (from hugo.toml) has a value. */ -}}
+{{- $show := false -}}
+{{- range .Params }}{{ if site.Param . }}{{ $show = true }}{{ end }}{{ end -}}
+{{- if $show }}{{ .Inner }}{{ end -}}

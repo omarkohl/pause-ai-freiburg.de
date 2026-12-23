@@ -38,9 +38,11 @@ Speichere deine Änderungen in der Seitenleiste „Source Control“ mit
     automatisch. Wenn ihr keine Gruppe habt, schreib `""`. Die Website zeigt dann
     deine E-Mail-Adresse.
   - `mailinglist`: die Adresse eurer Mailingliste, oder `""`, wenn ihr keine
-    habt. Die Mitmachen-Seite verlinkt dann `mailinglistSignup`, die Webseite
-    zum Anmelden. Die Datenschutzseite beschreibt dann die Liste. Sie nennt
-    Posteo als Anbieter. Ändere den Text, wenn ihr einen anderen nutzt.
+    habt. Die Datenschutzseite beschreibt dann die Liste. Sie nennt Posteo als
+    Anbieter. Ändere den Text, wenn ihr einen anderen nutzt.
+  - `mailinglistSignup` und `mailinglistSignupEmail`: die Webseite und die
+    E-Mail-Adresse zum Anmelden. Die Mitmachen-Seite zeigt jede, die einen Wert
+    hat. Schreib `""` bei denen, die ihr nicht habt.
   - `goatcounter`: Besucherstatistik. Erstelle ein kostenloses Konto bei
     [goatcounter.com](https://www.goatcounter.com) und trage dessen Code ein,
     oder schreib `""`, wenn du keine Statistik möchtest.
